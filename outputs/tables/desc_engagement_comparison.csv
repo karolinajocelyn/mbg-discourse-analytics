@@ -1,0 +1,5 @@
+platform,kasus,n,pct_engaged,pct_like,pct_reply,median_engagement,mean_engagement,median_log1p,gini,pct_total_dari_top1pct,pct_engaged_makro_video
+x,karo,1517,59.6,51.7,36.8,1.0,298.93,0.693,0.971,67.5,
+x,sukoharjo,469,49.5,39.7,24.3,0.0,114.08,0.0,0.986,87.1,
+youtube,karo,20306,25.7,24.6,5.2,0.0,2.37,0.0,0.95,63.1,32.0
+youtube,sukoharjo,1341,33.1,29.7,11.7,0.0,1.29,0.0,0.864,30.2,28.1

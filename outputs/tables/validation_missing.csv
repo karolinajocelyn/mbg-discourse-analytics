@@ -1,0 +1,14 @@
+platform,kolom,n_missing,pct_missing,boleh_kosong
+x,quoted_text_clean,1937,90.09,hanya quote; kutipan bisa terhapus
+x,quoted_id,1933,89.91,hanya quote
+x,dup_group_id,1925,89.53,hanya dokumen yang punya duplikat
+x,parent_text_clean,1707,79.4,hanya reply; induk bisa terhapus
+x,parent_id,1683,78.28,hanya reply yang punya induk
+x,days_since_health_report,554,25.77,hanya Karo
+x,after_health_report,554,25.77,hanya Karo
+youtube,dup_group_id,31712,97.67,hanya dokumen yang punya duplikat
+youtube,parent_id,27573,84.92,hanya reply yang punya induk
+youtube,parent_text_clean,27573,84.92,hanya reply; induk bisa terhapus
+youtube,days_since_health_report,1580,4.87,hanya Karo
+youtube,after_health_report,1580,4.87,hanya Karo
+youtube,channel_type_norm,1580,4.87,Sukoharjo tidak dilabel (peringatan QA TK-2)

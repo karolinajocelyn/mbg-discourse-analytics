@@ -1,0 +1,5 @@
+platform,kasus,is_emoji_only,is_low_content,is_spam,is_hyperactive_author,is_very_long,is_empty_topic
+x,karo,0.0,0.0,0.13,6.52,0.31,0.0
+x,sukoharjo,0.0,0.0,0.0,4.69,0.0,0.0
+youtube,karo,0.75,6.29,0.01,1.39,0.99,1.15
+youtube,sukoharjo,1.65,7.34,0.06,0.0,1.27,2.03

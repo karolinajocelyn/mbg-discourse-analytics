@@ -1,0 +1,14 @@
+platform,x,x,youtube,youtube
+kasus,karo,sukoharjo,karo,sukoharjo
+step,,,,
+raw (tweet x file),0.0,0.0,,
+dedup tweet_id,174.0,107.0,,
+window 45 hari,0.0,0.0,228.0,218.0
+raw,,,0.0,0.0
+teks kosong setelah clean,0.0,0.0,33.0,0.0
+relevan (+ bahasa X),78.0,85.0,10583.0,239.0
+bukan spam,1.0,0.0,0.0,0.0
+view v_sentiment: dup_keep,79.0,47.0,315.0,12.0
+view v_stance: tanpa emoji-only & low-content,0.0,0.0,1316.0,127.0
+view v_topic: sampel <= 200/video & topik tidak kosong,0.0,0.0,6788.0,3.0
+view v_rq2: ada kata kunci RQ2,497.0,75.0,1906.0,674.0

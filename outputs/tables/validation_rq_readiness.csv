@@ -1,0 +1,6 @@
+rq,view,kolom_hilang,4_sel_terisi,min_sel,sel_terkecil
+RQ1 tema/sentimen/stance,v_sentiment,,True,422,x × sukoharjo
+RQ1 tema/sentimen/stance,v_stance,,True,422,x × sukoharjo
+RQ1 tema/sentimen/stance,v_topic,,True,422,x × sukoharjo
+RQ2 atribusi & tuntutan,v_rq2,,True,347,x × sukoharjo
+RQ3 X vs YouTube,v_stance,,True,422,x × sukoharjo
