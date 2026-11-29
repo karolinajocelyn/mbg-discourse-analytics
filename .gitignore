@@ -15,6 +15,10 @@ youtube/sukoharjo/interim/
 *.zip
 relabel_suggestion_n_videos.csv
 processed/
+# Output TK-3 yang memuat teks unggahan (tabel engagement tertinggi): hanya lokal
+outputs/private/
+# Draf tulisan laporan TK-3: hanya lokal (laporan final dikumpulkan lewat SCeLE)
+reports/
 
 # Daftar nama korban: hanya ada di laptop tim (lihat config/victim_names.example.txt)
 config/victim_names.txt
