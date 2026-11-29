@@ -1,0 +1,5 @@
+platform,kasus,n_dokumen,token_median,token_p25,token_p75,pct_kurang_4_token,n_video,pct_korpus
+x,karo,1438,32.0,20.0,38.0,0.1,0,9.6
+x,sukoharjo,422,22.0,13.0,34.0,0.0,0,2.8
+youtube,karo,11887,11.0,7.0,19.0,6.1,189,79.5
+youtube,sukoharjo,1199,11.0,6.0,19.0,6.7,75,8.0

@@ -31,7 +31,8 @@ def build_bertopic(cfg: dict, n_neighbors: int | None = None, min_cluster_size: 
     u, h, v = cfg["umap"], cfg["hdbscan"], cfg["vectorizer"]
     umap_model = UMAP(n_neighbors=n_neighbors or u["n_neighbors"], n_components=u["n_components"],
                       min_dist=u["min_dist"], metric=u["metric"], random_state=cfg["seed"])
-    hdbscan_model = HDBSCAN(min_cluster_size=min_cluster_size or h["min_cluster_size"], metric=h["metric"],
+    hdbscan_model = HDBSCAN(min_cluster_size=min_cluster_size or h["min_cluster_size"],
+                            min_samples=h.get("min_samples"), metric=h["metric"],
                             cluster_selection_method=h["cluster_selection_method"],
                             prediction_data=h["prediction_data"])
     vectorizer = CountVectorizer(ngram_range=tuple(v["ngram_range"]), min_df=v["min_df"],

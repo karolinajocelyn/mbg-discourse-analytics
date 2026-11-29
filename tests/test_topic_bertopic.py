@@ -35,3 +35,9 @@ def test_build_bertopic_overrides():
     m = build_bertopic(cfg, n_neighbors=5, min_cluster_size=15)
     assert m.umap_model.n_neighbors == 5 and m.hdbscan_model.min_cluster_size == 15
     assert "mbg" in m.vectorizer_model.stop_words
+
+
+def test_build_bertopic_uses_min_samples_from_config():
+    cfg = load_topic_config(REPO / "config/topic_modeling.yaml")
+    cfg["hdbscan"]["min_samples"] = 7
+    assert build_bertopic(cfg).hdbscan_model.min_samples == 7
