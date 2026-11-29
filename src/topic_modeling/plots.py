@@ -82,8 +82,8 @@ def plot_prevalence_heatmap(prev, row, cols, path):
 
 def plot_shared_dominant(sd, labels, path):
     platforms = list(sd.platform.unique())
-    fig, axes = plt.subplots(1, len(platforms), figsize=(7 * len(platforms), 0.5 * sd.topic.nunique() + 2),
-                             squeeze=False)
+    fig, axes = plt.subplots(1, len(platforms), figsize=(9 * len(platforms), 0.5 * sd.topic.nunique() + 2),
+                             squeeze=False, gridspec_kw={"wspace": 0.9})
     for ax, p in zip(axes[0], platforms):
         d = sd[sd.platform == p].sort_values("share_karo")
         y = np.arange(len(d))
