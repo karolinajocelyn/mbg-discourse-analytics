@@ -2,7 +2,7 @@
 
 Dihasilkan otomatis oleh `notebooks/01_data_validation.ipynb`.
 
-- Sumber: `processed/latest/` (run `20261028T033849Z`, QA pipeline TK-2: LULUS)
+- Sumber: `processed/latest/` (run `20261130T151559Z`, QA pipeline TK-2: LULUS)
 - Korpus: 34,619 dokumen, 109 kolom
 - Hasil cek: **52 PASS · 6 WARN · 0 FAIL**
 - Definisi "lima fase": segmen S1–S5 (9 hari/segmen); `phase` 3 tingkat sebagai pelengkap
@@ -12,17 +12,17 @@ Dihasilkan otomatis oleh `notebooks/01_data_validation.ipynb`.
 | platform | kasus | corpus_all | v_volume | v_sentiment | v_stance | v_topic | v_rq2 |
 |---|---|---|---|---|---|---|---|
 | x | karo | 1596 | 1517 | 1438 | 1438 | 1438 | 941 |
-| x | sukoharjo | 554 | 469 | 422 | 422 | 422 | 347 |
+| x | sukoharjo | 554 | 463 | 416 | 416 | 416 | 342 |
 | youtube | karo | 30889 | 20306 | 19991 | 18675 | 11887 | 9981 |
 | youtube | sukoharjo | 1580 | 1341 | 1329 | 1202 | 1199 | 525 |
-| total |  | 34619 | 23633 | 23180 | 21737 | 14946 | 11794 |
+| total |  | 34619 | 23627 | 23174 | 21731 | 14940 | 11789 |
 
 ## Rekonsiliasi attrition
 
 | platform | kasus | mentah | dibuang_tahap_keras | korpus | v_volume | rekonsiliasi | pct_mentah_ke_v_volume |
 |---|---|---|---|---|---|---|---|
 | x | karo | 1770 | 174 | 1596 | 1517 | True | 85.7 |
-| x | sukoharjo | 661 | 107 | 554 | 469 | True | 71.0 |
+| x | sukoharjo | 661 | 107 | 554 | 463 | True | 70.0 |
 | youtube | karo | 31150 | 261 | 30889 | 20306 | True | 65.2 |
 | youtube | sukoharjo | 1798 | 218 | 1580 | 1341 | True | 74.6 |
 
@@ -31,11 +31,11 @@ Dihasilkan otomatis oleh `notebooks/01_data_validation.ipynb`.
 | bagian | cek | status | detail |
 |---|---|---|---|
 | 1 Struktur | created_at menyimpan zona waktu | WARN | tz-naive di Parquet; nilainya UTC (lihat bagian 6) — dokumentasikan untuk tim |
-| 2 Jumlah | ketimpangan volume antarkasus (pakai proporsi, bukan jumlah absolut) | WARN | x: karo/sukoharjo = 3.2×; youtube: karo/sukoharjo = 15.1× |
+| 2 Jumlah | ketimpangan volume antarkasus (pakai proporsi, bukan jumlah absolut) | WARN | x: karo/sukoharjo = 3.3×; youtube: karo/sukoharjo = 15.1× |
 | 3 Missing | konteks reply/quote tersedia ≥ 90% | WARN | {('x', 'karo'): 0.963, ('x', 'sukoharjo'): 0.808, ('youtube', 'karo'): 0.999, ('youtube', 'sukoharjo'): 1.0} |
 | 4 Duplikat | teks pendek (< 4 token) yang berulang di v_stance | WARN | 322 baris / 56 teks unik, semua < 4 token (66% slogan mis. 'stop mbg'); sengaja dipertahankan (dup_min_tokens = 4) |
 | 5 Invalid | komentar YouTube tidak mendahului video terbit | WARN | 57 komentar (premiere/upload ulang) |
-| 8 Kesiapan RQ | setiap sel platform × kasus × segmen di v_stance ≥ 30 dokumen | WARN | sel tipis: {('x', 'karo', 'S2'): 20, ('x', 'sukoharjo', 'S2'): 0, ('x', 'sukoharjo', 'S3'): 5, ('x', 'sukoharjo', 'S4'): 0, ('x', 'sukoharjo', 'S5'): 6, ('youtube', 'sukoharjo', 'S4'): 20, ('youtube', 'sukoharjo', 'S5'): 13} |
+| 8 Kesiapan RQ | setiap sel platform × kasus × segmen di v_stance ≥ 30 dokumen | WARN | sel tipis: {('x', 'karo', 'S2'): 20, ('x', 'sukoharjo', 'S2'): 0, ('x', 'sukoharjo', 'S3'): 5, ('x', 'sukoharjo', 'S4'): 0, ('x', 'sukoharjo', 'S5'): 2, ('youtube', 'sukoharjo', 'S4'): 20, ('youtube', 'sukoharjo', 'S5'): 13} |
 
 ## Catatan untuk Persons 2–4
 
@@ -53,7 +53,7 @@ Dihasilkan otomatis oleh `notebooks/01_data_validation.ipynb`.
 |---|---|---|---|
 | 1 Struktur | semua kolom kamus data ada | PASS | 109 kolom |
 | 1 Struktur | tidak ada kolom di luar kamus data | PASS | [] |
-| 1 Struktur | manifest: QA pipeline TK-2 lulus | PASS | 20261028T033849Z |
+| 1 Struktur | manifest: QA pipeline TK-2 lulus | PASS | 20261130T151559Z |
 | 1 Struktur | kolom ID akun asli tidak ada | PASS |  |
 | 1 Struktur | created_at bertipe datetime | PASS | datetime64[us] |
 | 1 Struktur | created_at menyimpan zona waktu | WARN | tz-naive di Parquet; nilainya UTC (lihat bagian 6) — dokumentasikan untuk tim |
@@ -64,7 +64,7 @@ Dihasilkan otomatis oleh `notebooks/01_data_validation.ipynb`.
 | 2 Jumlah | v_rq2.parquet == flag in_v_rq2 | PASS |  |
 | 2 Jumlah | view bersarang: v_volume ⊃ v_sentiment ⊃ v_stance ⊃ v_topic, v_rq2 | PASS |  |
 | 2 Jumlah | tidak ada sel platform × kasus kosong di view mana pun | PASS |  |
-| 2 Jumlah | ketimpangan volume antarkasus (pakai proporsi, bukan jumlah absolut) | WARN | x: karo/sukoharjo = 3.2×; youtube: karo/sukoharjo = 15.1× |
+| 2 Jumlah | ketimpangan volume antarkasus (pakai proporsi, bukan jumlah absolut) | WARN | x: karo/sukoharjo = 3.3×; youtube: karo/sukoharjo = 15.1× |
 | 3 Missing | tidak ada missing tak terduga pada kolom yang berlaku | PASS |  |
 | 3 Missing | teks inti (text_clean, text_topic) lengkap | PASS |  |
 | 3 Missing | konteks reply/quote tersedia ≥ 90% | WARN | {('x', 'karo'): 0.963, ('x', 'sukoharjo'): 0.808, ('youtube', 'karo'): 0.999, ('youtube', 'sukoharjo'): 1.0} |
@@ -102,10 +102,10 @@ Dihasilkan otomatis oleh `notebooks/01_data_validation.ipynb`.
 | 7 Attrition | attrition 'v_stance' = ukuran view | PASS |  |
 | 7 Attrition | attrition 'v_topic' = ukuran view | PASS |  |
 | 7 Attrition | attrition 'v_rq2' = ukuran view | PASS |  |
-| 8 Kesiapan RQ | RQ1 tema/sentimen/stance: v_sentiment punya kolom & 4 sel terisi | PASS | sel terkecil x × sukoharjo = 422 |
-| 8 Kesiapan RQ | RQ1 tema/sentimen/stance: v_stance punya kolom & 4 sel terisi | PASS | sel terkecil x × sukoharjo = 422 |
-| 8 Kesiapan RQ | RQ1 tema/sentimen/stance: v_topic punya kolom & 4 sel terisi | PASS | sel terkecil x × sukoharjo = 422 |
-| 8 Kesiapan RQ | RQ2 atribusi & tuntutan: v_rq2 punya kolom & 4 sel terisi | PASS | sel terkecil x × sukoharjo = 347 |
-| 8 Kesiapan RQ | RQ3 X vs YouTube: v_stance punya kolom & 4 sel terisi | PASS | sel terkecil x × sukoharjo = 422 |
+| 8 Kesiapan RQ | RQ1 tema/sentimen/stance: v_sentiment punya kolom & 4 sel terisi | PASS | sel terkecil x × sukoharjo = 416 |
+| 8 Kesiapan RQ | RQ1 tema/sentimen/stance: v_stance punya kolom & 4 sel terisi | PASS | sel terkecil x × sukoharjo = 416 |
+| 8 Kesiapan RQ | RQ1 tema/sentimen/stance: v_topic punya kolom & 4 sel terisi | PASS | sel terkecil x × sukoharjo = 416 |
+| 8 Kesiapan RQ | RQ2 atribusi & tuntutan: v_rq2 punya kolom & 4 sel terisi | PASS | sel terkecil x × sukoharjo = 342 |
+| 8 Kesiapan RQ | RQ3 X vs YouTube: v_stance punya kolom & 4 sel terisi | PASS | sel terkecil x × sukoharjo = 416 |
 | 8 Kesiapan RQ | RQ2: Karo punya data sebelum & sesudah 8 Sep di kedua platform | PASS | {('x', False): 492, ('x', True): 449, ('youtube', False): 3742, ('youtube', True): 6239} |
-| 8 Kesiapan RQ | setiap sel platform × kasus × segmen di v_stance ≥ 30 dokumen | WARN | sel tipis: {('x', 'karo', 'S2'): 20, ('x', 'sukoharjo', 'S2'): 0, ('x', 'sukoharjo', 'S3'): 5, ('x', 'sukoharjo', 'S4'): 0, ('x', 'sukoharjo', 'S5'): 6, ('youtube', 'sukoharjo', 'S4'): 20, ('youtube', 'sukoharjo', 'S5'): 13} |
+| 8 Kesiapan RQ | setiap sel platform × kasus × segmen di v_stance ≥ 30 dokumen | WARN | sel tipis: {('x', 'karo', 'S2'): 20, ('x', 'sukoharjo', 'S2'): 0, ('x', 'sukoharjo', 'S3'): 5, ('x', 'sukoharjo', 'S4'): 0, ('x', 'sukoharjo', 'S5'): 2, ('youtube', 'sukoharjo', 'S4'): 20, ('youtube', 'sukoharjo', 'S5'): 13} |

@@ -1,7 +1,7 @@
 bagian,cek,status,detail
 1 Struktur,semua kolom kamus data ada,PASS,109 kolom
 1 Struktur,tidak ada kolom di luar kamus data,PASS,[]
-1 Struktur,manifest: QA pipeline TK-2 lulus,PASS,20261028T033849Z
+1 Struktur,manifest: QA pipeline TK-2 lulus,PASS,20261130T151559Z
 1 Struktur,kolom ID akun asli tidak ada,PASS,
 1 Struktur,created_at bertipe datetime,PASS,datetime64[us]
 1 Struktur,created_at menyimpan zona waktu,WARN,tz-naive di Parquet; nilainya UTC (lihat bagian 6) — dokumentasikan untuk tim
@@ -12,7 +12,7 @@ bagian,cek,status,detail
 2 Jumlah,v_rq2.parquet == flag in_v_rq2,PASS,
 2 Jumlah,"view bersarang: v_volume ⊃ v_sentiment ⊃ v_stance ⊃ v_topic, v_rq2",PASS,
 2 Jumlah,tidak ada sel platform × kasus kosong di view mana pun,PASS,
-2 Jumlah,"ketimpangan volume antarkasus (pakai proporsi, bukan jumlah absolut)",WARN,x: karo/sukoharjo = 3.2×; youtube: karo/sukoharjo = 15.1×
+2 Jumlah,"ketimpangan volume antarkasus (pakai proporsi, bukan jumlah absolut)",WARN,x: karo/sukoharjo = 3.3×; youtube: karo/sukoharjo = 15.1×
 3 Missing,tidak ada missing tak terduga pada kolom yang berlaku,PASS,
 3 Missing,"teks inti (text_clean, text_topic) lengkap",PASS,
 3 Missing,konteks reply/quote tersedia ≥ 90%,WARN,"{('x', 'karo'): 0.963, ('x', 'sukoharjo'): 0.808, ('youtube', 'karo'): 0.999, ('youtube', 'sukoharjo'): 1.0}"
@@ -50,10 +50,10 @@ bagian,cek,status,detail
 7 Attrition,attrition 'v_stance' = ukuran view,PASS,
 7 Attrition,attrition 'v_topic' = ukuran view,PASS,
 7 Attrition,attrition 'v_rq2' = ukuran view,PASS,
-8 Kesiapan RQ,RQ1 tema/sentimen/stance: v_sentiment punya kolom & 4 sel terisi,PASS,sel terkecil x × sukoharjo = 422
-8 Kesiapan RQ,RQ1 tema/sentimen/stance: v_stance punya kolom & 4 sel terisi,PASS,sel terkecil x × sukoharjo = 422
-8 Kesiapan RQ,RQ1 tema/sentimen/stance: v_topic punya kolom & 4 sel terisi,PASS,sel terkecil x × sukoharjo = 422
-8 Kesiapan RQ,RQ2 atribusi & tuntutan: v_rq2 punya kolom & 4 sel terisi,PASS,sel terkecil x × sukoharjo = 347
-8 Kesiapan RQ,RQ3 X vs YouTube: v_stance punya kolom & 4 sel terisi,PASS,sel terkecil x × sukoharjo = 422
+8 Kesiapan RQ,RQ1 tema/sentimen/stance: v_sentiment punya kolom & 4 sel terisi,PASS,sel terkecil x × sukoharjo = 416
+8 Kesiapan RQ,RQ1 tema/sentimen/stance: v_stance punya kolom & 4 sel terisi,PASS,sel terkecil x × sukoharjo = 416
+8 Kesiapan RQ,RQ1 tema/sentimen/stance: v_topic punya kolom & 4 sel terisi,PASS,sel terkecil x × sukoharjo = 416
+8 Kesiapan RQ,RQ2 atribusi & tuntutan: v_rq2 punya kolom & 4 sel terisi,PASS,sel terkecil x × sukoharjo = 342
+8 Kesiapan RQ,RQ3 X vs YouTube: v_stance punya kolom & 4 sel terisi,PASS,sel terkecil x × sukoharjo = 416
 8 Kesiapan RQ,RQ2: Karo punya data sebelum & sesudah 8 Sep di kedua platform,PASS,"{('x', False): 492, ('x', True): 449, ('youtube', False): 3742, ('youtube', True): 6239}"
-8 Kesiapan RQ,setiap sel platform × kasus × segmen di v_stance ≥ 30 dokumen,WARN,"sel tipis: {('x', 'karo', 'S2'): 20, ('x', 'sukoharjo', 'S2'): 0, ('x', 'sukoharjo', 'S3'): 5, ('x', 'sukoharjo', 'S4'): 0, ('x', 'sukoharjo', 'S5'): 6, ('youtube', 'sukoharjo', 'S4'): 20, ('youtube', 'sukoharjo', 'S5'): 13}"
+8 Kesiapan RQ,setiap sel platform × kasus × segmen di v_stance ≥ 30 dokumen,WARN,"sel tipis: {('x', 'karo', 'S2'): 20, ('x', 'sukoharjo', 'S2'): 0, ('x', 'sukoharjo', 'S3'): 5, ('x', 'sukoharjo', 'S4'): 0, ('x', 'sukoharjo', 'S5'): 2, ('youtube', 'sukoharjo', 'S4'): 20, ('youtube', 'sukoharjo', 'S5'): 13}"

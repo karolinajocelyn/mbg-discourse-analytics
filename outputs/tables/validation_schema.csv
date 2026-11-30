@@ -37,7 +37,7 @@ channel_type_norm,string,YT,media | kreator (Karo); NA untuk Sukoharjo
 video_relevance,str,YT,inti | inti_hari_awal | sub_kontroversi | tidak (aturan judul)
 video_relevance_rule,str,YT,pola yang cocok di relevance_rules.yaml
 relevan_lama,str,YT,label relevan lama dari kandidat (referensi saja)
-relevance_reason,str,X,keyword_case | incident_early | rscm_late | thread_context | ambiguous | none
+relevance_reason,str,X,keyword_case | incident_early | rscm_late | thread_context | ambiguous | excluded | none
 is_relevant,bool,X/YT,X: alasan relevan; YT: video_relevance di level utama
 lang,str,X,label bahasa dari X
 lang_ok,boolean,X,"lang in, atau teks berisi >= 3 stopword Indonesia"

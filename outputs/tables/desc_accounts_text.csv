@@ -1,5 +1,5 @@
 platform,kasus,dokumen,akun_unik,dok_per_akun_mean,dok_per_akun_max,pct_akun_1_dok,pct_dok_dari_top1pct_akun,akun_hiperaktif,token_median,token_mean,token_p90,pct_ada_kata_kunci_rq2,pct_pertanyaan,pct_penanda_bukti
 x,karo,1517,785,1.93,30,67.1,9.9,4,32.0,29.2,41.0,64.7,10.3,54.1
-x,sukoharjo,469,326,1.44,26,80.7,10.7,1,20.0,22.6,39.0,83.8,15.4,50.1
+x,sukoharjo,463,322,1.44,26,80.7,10.8,1,19.0,22.6,39.0,83.8,15.6,50.1
 youtube,karo,20306,14819,1.37,35,79.9,6.8,13,11.0,14.9,29.0,50.7,7.8,18.2
 youtube,sukoharjo,1341,1114,1.2,16,88.7,6.1,0,9.0,14.2,31.0,39.9,8.5,19.8
