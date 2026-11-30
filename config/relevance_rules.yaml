@@ -51,6 +51,13 @@ text:
   other_cases:
     sukoharjo: 'nunukan|pandeglang|cianjur|labuan bajo|papua|bogor|garut|sumba|jember|banggai|kupang|sragen|tasikmalaya|india|korea|jepang'
     karo: 'sidoarjo|batang|lampung|labuan bajo|garut|cianjur|bogor|sumba|jember|banggai|pandeglang|nunukan|bengkulu|kupang|papua|sragen|tasikmalaya'
+  # Dicek SEBELUM `case`. Cocok -> relevance_reason = "excluded" (tidak relevan, tidak bisa terangkat thread_context).
+  # wrong_location: nama tempat sama tapi lokasi lain (Kalurahan Sukoharjo, Ngaglik, Sleman, DIY).
+  wrong_location:
+    sukoharjo: 'ngaglik|sleman'
+  # off_topic: menyebut lokasi/program tapi bukan insiden (PR penyaluran MBG oleh polisi/TNI, Sritex, katering
+  # non-MBG). Hanya berlaku bila TIDAK ada istilah keracunan (common.poisoning). Berlaku untuk kedua kasus.
+  off_topic: '\bbhabinkamtibmas\b|\bbabinsa\b|sritex|bukan mbg'
   # XK2b: RSCM tanpa nama/lokasi hanya relevan setelah laporan kesehatan & bila ada istilah program/keracunan
   rscm:
     karo:

@@ -53,6 +53,18 @@ def test_xs2_incident_early_rule(cfg):
     assert out.relevance_reason.tolist() == ["incident_early", "ambiguous", "ambiguous"]
 
 
+def test_wrong_location_and_off_topic_excluded(cfg):
+    x = _x([["1", "sukoharjo", "Bhabinkamtibmas Kalurahan Sukoharjo Ngaglik Sleman pantau makan gratis", 39, None, None, "1"],
+            ["2", "sukoharjo", "Bhabinkamtibmas Sukoharjo salurkan makan bergizi gratis", 3, None, None, "2"],
+            ["3", "sukoharjo", "Bhabinkamtibmas Sukoharjo cek siswa keracunan MBG", 1, None, None, "3"],
+            ["4", "sukoharjo", "PT Sritex di Sukoharjo kolaps, butuh kerja bukan MBG", 39, None, None, "4"],
+            ["5", "sukoharjo", "setuju", 39, "1", None, "1"],
+            ["6", "karo", "Babinsa Karo salurkan MBG", 3, None, None, "6"]])
+    out = text_relevance(x, cfg)
+    assert out.relevance_reason.tolist() == ["excluded", "excluded", "keyword_case", "excluded", "none", "excluded"]
+    assert out.is_relevant.tolist() == [False, False, True, False, False, False]
+
+
 def test_rscm_rule_and_thread_context(cfg):
     x = _x([["1", "karo", "Siswi dirujuk RSCM usai keracunan MBG", 25, None, None, "1"],
             ["2", "karo", "Antrean RSCM panjang", 25, None, None, "2"],
