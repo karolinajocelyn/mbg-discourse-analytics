@@ -116,17 +116,56 @@ cells = [
          "sens = pd.concat(sens).groupby(['dimensi', 'kode', 'strata']).first()\n"
          "sens.to_csv(TAB / 'framing_sensitivity.csv'); sens.head(30)"),
 
-    md("## 10. Gabung dengan label Person 2 (topik) dan Person 3 (sentimen/stance) — RQ3\n"
-       "Isi path file setelah tersedia. Format yang disepakati: CSV dengan kolom `doc_id` + label."),
-    code("P2_TOPIC = ROOT / 'outputs/tables/topic_assignment.csv'      # dari Person 2\n"
-         "P3_LABELS = ROOT / 'outputs/tables/sentiment_stance.csv'      # dari Person 3\n"
-         "J = A.copy()\nfor p in [P2_TOPIC, P3_LABELS]:\n"
-         "    if p.exists():\n        J = J.merge(pd.read_csv(p), on='doc_id', how='left')\n"
-         "    else:\n        print('belum ada:', p.name)\n"
-         "if 'stance' in J:\n"
-         "    display(pd.crosstab(J.tuntutan_utama, J.stance, normalize='index').round(2))   # HENTIKAN vs oppose?\n"
-         "if 'topic' in J:\n"
-         "    display(pd.crosstab(J.topic, J.frame, normalize='columns').round(2))"),
+    md("## 10. Triangulasi dengan topik Person 2 (RQ1/RQ3)\n"
+       "Topik BERTopic Person 2 mencakup seluruh `v_topic` (14.946 dokumen), sedangkan framing hanya 360 dokumen sampel. "
+       "Beberapa topik secara isi sepadan dengan kode framing. Pemetaan di bawah dibuat oleh Person 4 dari **label** topik "
+       "dan perlu dikonfirmasi Person 2. Dua pertanyaan:\n\n"
+       "1. **Konvergensi per dokumen:** pada dokumen yang punya kedua label, apakah dokumen di topik tertentu lebih sering "
+       "mendapat kode framing yang sepadan?\n"
+       "2. **Skala korpus:** apakah pola antarstrata dari sampel framing juga terlihat pada proporsi topik di seluruh korpus?"),
+    code("P2_TOPIC = Path(os.environ.get('P2_TOPIC_CSV', ROOT / 'outputs/tables/topic_assignments.csv'))   # dari Person 2\n"
+         "TOPIC_MAP = {   # kode framing: (kolom framing, [nomor topik Person 2])\n"
+         "    'HENTIKAN': ('tuntutan_utama', [6, 20, 22, 23]),   # penghentian MBG; sekolah menolak; larang anak makan; keracunan berulang + sekolah menolak\n"
+         "    'INVESTIGASI': ('tuntutan_utama', [10]),           # tuntutan proses hukum dan pidana\n"
+         "    'AKUNTABILITAS': ('tuntutan_utama', [18]),         # penindakan dan pertanggungjawaban BGN/SPPG\n"
+         "    'EVALUASI': ('tuntutan_utama', [17]),              # usulan alternatif bantuan dan pelaksanaan MBG\n"
+         "    'PUSAT': ('resp_utama', [12, 15]),                 # tanggung jawab Presiden Prabowo; kritik pemerintah dan rezim\n"
+         "    'KORUPSI': ('sebab', [11]),                        # pemborosan anggaran dan uang rakyat\n"
+         "    'PANGAN': ('sebab', [3]),                          # keamanan makanan dan pengelolaan penyajian\n"
+         "}\n"
+         "if not P2_TOPIC.exists():\n"
+         "    print('belum ada:', P2_TOPIC)\n"
+         "else:\n"
+         "    topics = fa.load_topics(P2_TOPIC)\n"
+         "    print(f\"{len(topics)} baris topik; {topics.attrs['n_rows_repaired']} baris rusak diperbaiki saat dibaca\")\n"
+         "    vt = pd.read_parquet(PROCESSED / 'views/v_topic.parquet', columns=['doc_id', 'author_hash', 'kasus', 'platform', 'after_health_report'])\n"
+         "    T = topics[['doc_id', 'topic', 'label']].merge(vt, on='doc_id')\n"
+         "    T = T[~T.author_hash.isin(BOT_AUTHORS)]\n"
+         "    per = T.after_health_report.map({True: '_sesudah', False: '_sebelum'})\n"
+         "    T['strata'] = T.kasus + '_' + T.platform + per.where(T.kasus == 'karo', '')\n"
+         "    print('dokumen topik per strata:', T.groupby('strata').size().reindex(fa.GROUP_ORDER).to_dict())"),
+    md("### 10a. Konvergensi per dokumen\nDokumen himpunan analisis yang juga punya topik (outlier −1 dibuang). "
+       "Kode dihitung dari kode utama atau kode tambahan."),
+    code("if P2_TOPIC.exists():\n"
+         "    AT = A.merge(T[['doc_id', 'topic', 'label']], on='doc_id')\n"
+         "    AT = AT[AT.topic != -1]\n"
+         "    print('dokumen dengan kode framing + topik:', len(AT))\n"
+         "    conv = fa.topic_convergence(AT, TOPIC_MAP)\n"
+         "    conv.to_csv(TAB / 'framing_topic_convergence.csv', index=False); display(conv)"),
+    md("### 10b. Skala korpus\n% dokumen per strata: kelompok topik di seluruh korpus topik vs kode framing di sampel. "
+       "Ukurannya berbeda (topik vs kode), jadi yang dibandingkan adalah **pola antarstrata**, bukan besarnya angka."),
+    code("if P2_TOPIC.exists():\n"
+         "    tri = fa.topic_triangulation(T, A, TOPIC_MAP)\n"
+         "    tri.to_csv(TAB / 'framing_topic_triangulation.csv', index=False)\n"
+         "    display(tri.pivot(index='strata', columns='kode', values=['pct_kode_sampel', 'pct_topik_korpus']).reindex(fa.GROUP_ORDER))"),
+    md("### 10c. Label Person 3 (sentimen/stance)\nAkan dijalankan bila file tersedia."),
+    code("P3_LABELS = Path(os.environ.get('P3_LABELS_CSV', ROOT / 'outputs/tables/sentiment_stance.csv'))   # dari Person 3\n"
+         "if P3_LABELS.exists():\n"
+         "    J = A.merge(pd.read_csv(P3_LABELS, encoding='utf-8-sig'), on='doc_id', how='left')\n"
+         "    if 'stance' in J:\n"
+         "        display(pd.crosstab(J.tuntutan_utama, J.stance, normalize='index').round(2))   # HENTIKAN vs oppose?\n"
+         "else:\n"
+         "    print('belum ada:', P3_LABELS)"),
 ]
 nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3",
                                                                "language": "python"}})

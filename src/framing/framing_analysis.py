@@ -3,6 +3,8 @@
 Dipakai oleh notebooks/06_framing_analysis.ipynb. Semua proporsi dihitung DI DALAM kelompok
 (kasus x platform x periode), sesuai aturan TK-3 §3.2: bandingkan proporsi, bukan jumlah absolut.
 """
+import csv
+import io
 from pathlib import Path
 
 import matplotlib.pyplot as plt
@@ -291,3 +293,54 @@ def _save(fig, fname):
     if fname:
         Path(fname).parent.mkdir(parents=True, exist_ok=True)
         fig.savefig(fname, dpi=200, bbox_inches="tight")
+
+
+# ---------------------------------------------------------------- triangulasi dengan topik (Person 2)
+def load_topics(path):
+    """Baca topic_assignments.csv (Person 2). Memperbaiki baris yang seluruh isinya tersimpan di kolom pertama
+    (terjadi bila label topik mengandung koma dan file disimpan ulang dengan kutip ganda di seluruh baris)."""
+    t = pd.read_csv(path, encoding="utf-8-sig", dtype=str)
+    bad = t[t.columns[1]].isna() & t[t.columns[0]].str.contains(",", na=False)
+    if bad.any():
+        fixed = pd.DataFrame([next(csv.reader(io.StringIO(s))) for s in t.loc[bad, t.columns[0]]], columns=t.columns)
+        t = pd.concat([t[~bad], fixed], ignore_index=True)
+    t.attrs["n_rows_repaired"] = int(bad.sum())
+    t["topic"] = pd.to_numeric(t["topic"]).astype("Int64")
+    return t
+
+
+def _has_code(df, col, code):
+    has = df[col] == code
+    extra = {"resp_utama": "resp_lain", "tuntutan_utama": "tuntutan_lain"}.get(col)
+    if extra:
+        has = has | df[extra].str.split("|").apply(lambda xs: code in xs)
+    return has
+
+
+def topic_convergence(A, topic_map):
+    """Per pasangan (kode framing, kelompok topik): % dokumen berkode itu di dalam vs di luar topik.
+    `A` = himpunan analisis yang sudah digabung dengan kolom `topic` (outlier -1 dibuang)."""
+    rows = []
+    for code, (col, topics) in topic_map.items():
+        in_t = A.topic.isin(topics)
+        has = _has_code(A, col, code)
+        k_in, n_in, k_out, n_out = int(has[in_t].sum()), int(in_t.sum()), int(has[~in_t].sum()), int((~in_t).sum())
+        _, p = fisher_exact([[k_in, n_in - k_in], [k_out, n_out - k_out]])
+        rows.append({"kode": code, "topik": ",".join(map(str, topics)), "n_di_topik": n_in,
+                     "pct_kode_di_topik": 100 * k_in / n_in if n_in else np.nan, "n_di_luar": n_out,
+                     "pct_kode_di_luar": 100 * k_out / n_out if n_out else np.nan, "p_fisher": p})
+    out = pd.DataFrame(rows)
+    out["p_holm"] = _holm(out.p_fisher.values)
+    return out.round({"pct_kode_di_topik": 1, "pct_kode_di_luar": 1, "p_fisher": 4, "p_holm": 4})
+
+
+def topic_triangulation(topics, coded, topic_map):
+    """% dokumen per strata: kelompok topik (seluruh korpus topik) vs kode framing (sampel manual)."""
+    rows = []
+    for code, (col, tps) in topic_map.items():
+        t_share = topics.assign(h=topics.topic.isin(tps)).groupby("strata").h.mean() * 100
+        f_share = coded.assign(h=_has_code(coded, col, code)).groupby("strata").h.mean() * 100
+        for s in GROUP_ORDER:
+            rows.append({"kode": code, "strata": s, "pct_topik_korpus": t_share.get(s, np.nan),
+                         "pct_kode_sampel": f_share.get(s, np.nan)})
+    return pd.DataFrame(rows).round(1)
