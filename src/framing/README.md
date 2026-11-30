@@ -65,7 +65,8 @@ Variabel lingkungan yang bisa dipakai:
 | Populasi | `v_rq2` (11.794 dokumen: relevan, bukan spam/duplikat/emoji-only, mengandung kata kunci RQ2) |
 | Strata | kasus × platform × periode; periode Karo = `after_health_report` (8 Sep 2026 WIB) |
 | Sampel | 60 per strata; segmen S1–S5 proporsional di dalam strata; maks. 2 komentar per video YouTube |
-| Himpunan analisis utama | `relevan = YA`, jenis ≠ BERITA (n = 247); tanpa akun bot AI `a18a76622c79b435` |
+| Himpunan analisis utama | `relevan = YA`, jenis ≠ BERITA, tanpa konten tidak autentik (n = 243) |
+| Konten tidak autentik | bot AI `a18a76622c79b435` (`fa.BOT_AUTHORS`); kampanye terkoordinasi 17 Agustus 2026: 30 tweet, 22 akun (`fa.coordinated_campaign_mask()`, daftar di `outputs/tables/framing_coordinated_campaign_ids.csv`) |
 | Uji | Fisher exact per kategori, koreksi Holm per dimensi; CI Wilson 95% |
 | Perbandingan | Sukoharjo vs Karo-sebelum per platform; Karo sebelum vs sesudah per platform; X vs YouTube per kasus |
 | Konsistensi pergeseran (RQ3) | deskriptif, ambang ≥ 5 poin persentase |
@@ -83,4 +84,8 @@ Pemetaan topik ke kode (`TOPIC_MAP` di notebook) dibuat dari label topik dan per
 
 `fa.load_topics()` memperbaiki 2.003 baris di versi `topic_assignments.csv` per 30 Nov 2026. Di baris itu (topik 2, 22, 23, 24, yang labelnya mengandung koma), seluruh isi baris tersimpan sebagai satu kolom. Pembacaan `pd.read_csv` biasa akan kehilangan keempat topik tersebut.
 
-**Catatan untuk semua analisis:** akun X `a18a76622c79b435` adalah bot AI (21 balasan di populasi Karo X). Akun ini sebaiknya dikeluarkan dari analisis sentimen, stance, dan statistik deskriptif.
+**Catatan untuk semua analisis X:**
+- Akun `a18a76622c79b435` adalah bot AI (21 balasan di populasi Karo X).
+- Ada 30 tweet kampanye terkoordinasi pada 17 Agustus 2026: template pujian sanksi BGN terhadap SPPG, 22 akun, semuanya 0 like. Sebanyak 26 di antaranya masuk `v_sentiment`, `v_stance`, `v_rq2`, dan `v_topic`. Daftar `doc_id`-nya ada di `outputs/tables/framing_coordinated_campaign_ids.csv`.
+
+Keduanya sebaiknya dikeluarkan dari analisis sentimen, stance, dan statistik deskriptif, atau setidaknya diuji sebagai sensitivitas.

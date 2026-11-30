@@ -344,3 +344,16 @@ def topic_triangulation(topics, coded, topic_map):
             rows.append({"kode": code, "strata": s, "pct_topik_korpus": t_share.get(s, np.nan),
                          "pct_kode_sampel": f_share.get(s, np.nan)})
     return pd.DataFrame(rows).round(1)
+
+
+# ---------------------------------------------------------------- akun/konten tidak autentik
+BOT_AUTHORS = ["a18a76622c79b435"]   # bot AI yang membalas pengguna X ("Gue AI, bukan aparat...")
+
+
+def coordinated_campaign_mask(v):
+    """Kampanye terkoordinasi di X Karo, 17 Agustus 2026 (WIB): puluhan tweet original bertemplat dari banyak akun,
+    memuji rencana sanksi BGN terhadap SPPG, masing-masing 0 like. Aturan sengaja sempit dan bisa diulang."""
+    t = v.text_clean.fillna("").str.lower()
+    return ((v.platform == "x") & (v.kasus == "karo") & (v.date_wib.astype(str) == "2026-08-17")
+            & (v.doc_type == "original") & (v.like_count.fillna(0) == 0)
+            & t.str.contains(r"\bbgn\b") & t.str.contains(r"\bsanksi\b") & t.str.contains("berastagi"))

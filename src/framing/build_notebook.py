@@ -38,19 +38,29 @@ cells = [
          "diff[['doc_id', 'teks_1'] + [f'{d}_{i}' for d in dims for i in (1, 2)]]"),
 
     md("## 3. Himpunan analisis\nBerapa dokumen yang relevan, dan berapa yang berupa BERITA, per kelompok.\n\n"
-       "**Akun bot AI dikecualikan.** Akun X dengan aktivitas tertinggi di populasi Karo (21 balasan) adalah bot AI "
-       "yang menjawab pertanyaan pengguna (\"Gue AI, bukan aparat…\"). Dokumennya dikode `BERITA` saat coding "
-       "dan dikeluarkan secara eksplisit dari semua himpunan analisis."),
-    code("BOT_AUTHORS = ['a18a76622c79b435']\n"
-         "auth = pd.read_parquet(PROCESSED / 'views/v_rq2.parquet', columns=['doc_id', 'author_hash'])\n"
-         "coding = coding.merge(auth, on='doc_id', how='left')\n"
-         "print('dokumen bot di sampel:', coding.author_hash.isin(BOT_AUTHORS).sum(), "
-         "coding[coding.author_hash.isin(BOT_AUTHORS)].jenis.value_counts().to_dict())\n"
+       "**Konten tidak autentik dikecualikan** dari semua himpunan analisis:\n\n"
+       "- **Bot AI:** akun X dengan aktivitas tertinggi di populasi Karo (21 balasan) adalah bot AI yang menjawab "
+       "pertanyaan pengguna (\"Gue AI, bukan aparat…\"). Dokumennya sudah dikode `BERITA` saat coding.\n"
+       "- **Kampanye terkoordinasi (17 Agustus 2026):** 30 tweet original bertemplat dari 22 akun dalam ±5 jam "
+       "(15.00–20.59 WIB), semuanya 0 like, memuji rencana sanksi BGN terhadap SPPG. Aturan deteksi: "
+       "`fa.coordinated_campaign_mask()`. Daftar `doc_id`: `outputs/tables/framing_coordinated_campaign_ids.csv`. "
+       "Dokumen ini dikode sebagai OPINI saat coding karena isinya memang opini; dikeluarkan karena bukan suara "
+       "publik yang autentik. Bagian 9 menampilkan hasil bila dokumen ini tetap dimasukkan."),
+    code("BOT_AUTHORS = fa.BOT_AUTHORS\n"
+         "V = pd.read_parquet(PROCESSED / 'views/v_rq2.parquet', columns=['doc_id', 'author_hash', 'platform', 'kasus', "
+         "'date_wib', 'doc_type', 'like_count', 'text_clean'])\n"
+         "CAMPAIGN = set(V.loc[fa.coordinated_campaign_mask(V), 'doc_id'])\n"
+         "coding = coding.merge(V[['doc_id', 'author_hash']], on='doc_id', how='left')\n"
+         "is_bot, is_camp = coding.author_hash.isin(BOT_AUTHORS), coding.doc_id.isin(CAMPAIGN)\n"
+         "print(f'kampanye di populasi v_rq2: {len(CAMPAIGN)} dokumen')\n"
+         "print('di sampel: bot', is_bot.sum(), coding[is_bot].jenis.value_counts().to_dict(), '| kampanye', is_camp.sum(), "
+         "coding[is_camp].strata.value_counts().to_dict())\n"
          "ct = pd.crosstab(coding.strata, [coding.relevan, coding.jenis]).reindex(fa.GROUP_ORDER)\n"
          "ct.to_csv(TAB / 'framing_relevan_jenis.csv'); display(ct)\n"
-         "nobot = coding[~coding.author_hash.isin(BOT_AUTHORS)]\n"
-         "A = fa.analysis_set(nobot, public_only=True)     # analisis utama\n"
-         "A_all = fa.analysis_set(nobot, public_only=False)  # sensitivitas: termasuk BERITA\n"
+         "clean = coding[~is_bot & ~is_camp]\n"
+         "A = fa.analysis_set(clean, public_only=True)       # analisis utama\n"
+         "A_all = fa.analysis_set(clean, public_only=False)   # sensitivitas: termasuk BERITA\n"
+         "A_camp = fa.analysis_set(coding[~is_bot], public_only=True)   # sensitivitas: kampanye tetap dimasukkan\n"
          "A.groupby('strata').size().reindex(fa.GROUP_ORDER).rename('n_analisis')"),
 
     md("## 4. Distribusi tiap dimensi per kelompok\nTabel = % dokumen dalam kelompok (kode utama). "
@@ -115,6 +125,17 @@ cells = [
          ".assign(dimensi=dim))\n"
          "sens = pd.concat(sens).groupby(['dimensi', 'kode', 'strata']).first()\n"
          "sens.to_csv(TAB / 'framing_sensitivity.csv'); sens.head(30)"),
+    md("### Sensitivitas: kampanye terkoordinasi dimasukkan\nPerbandingan yang paling terdampak: Karo X sebelum (tempat keempat "
+       "dokumen kampanye di sampel) dan X vs YouTube di Karo."),
+    code("rows = []\n"
+         "for name, data in [('tanpa_kampanye', A), ('dengan_kampanye', A_camp)]:\n"
+         "    for dim in fa.DIMS:\n"
+         "        c = fa.compare_two(data, dim, 'platform', 'x', 'youtube', within={'kasus': 'karo'})\n"
+         "        rows.append(c.assign(versi=name, dimensi=dim))\n"
+         "camp_sens = pd.concat(rows)\n"
+         "camp_sens.to_csv(TAB / 'framing_campaign_sensitivity.csv', index=False)\n"
+         "camp_sens[camp_sens.kode.isin(['INDIVIDU', 'AKUNTABILITAS', 'SPPG', 'HENTIKAN'])]"
+         ".pivot_table(index=['dimensi', 'kode'], columns='versi', values=['pct_a', 'pct_b', 'p_holm'])"),
 
     md("## 10. Triangulasi dengan topik Person 2 (RQ1/RQ3)\n"
        "Topik BERTopic Person 2 mencakup seluruh `v_topic` (14.946 dokumen), sedangkan framing hanya 360 dokumen sampel. "
@@ -140,7 +161,7 @@ cells = [
          "    print(f\"{len(topics)} baris topik; {topics.attrs['n_rows_repaired']} baris rusak diperbaiki saat dibaca\")\n"
          "    vt = pd.read_parquet(PROCESSED / 'views/v_topic.parquet', columns=['doc_id', 'author_hash', 'kasus', 'platform', 'after_health_report'])\n"
          "    T = topics[['doc_id', 'topic', 'label']].merge(vt, on='doc_id')\n"
-         "    T = T[~T.author_hash.isin(BOT_AUTHORS)]\n"
+         "    T = T[~T.author_hash.isin(BOT_AUTHORS) & ~T.doc_id.isin(CAMPAIGN)]\n"
          "    per = T.after_health_report.map({True: '_sesudah', False: '_sebelum'})\n"
          "    T['strata'] = T.kasus + '_' + T.platform + per.where(T.kasus == 'karo', '')\n"
          "    print('dokumen topik per strata:', T.groupby('strata').size().reindex(fa.GROUP_ORDER).to_dict())"),
