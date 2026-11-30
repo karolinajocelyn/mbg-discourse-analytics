@@ -73,6 +73,14 @@ Variabel lingkungan yang bisa dipakai:
 
 ## Integrasi RQ3 dengan Person 2 dan 3
 
-Bagian 10 notebook membaca `outputs/tables/topic_assignment.csv` (Person 2) dan `outputs/tables/sentiment_stance.csv` (Person 3) bila ada. Formatnya: CSV dengan `doc_id` ditambah kolom label (`topic`, `sentiment`, `stance`).
+Bagian 10 notebook membaca `outputs/tables/topic_assignments.csv` (Person 2; atau `$P2_TOPIC_CSV`) dan `outputs/tables/sentiment_stance.csv` (Person 3; atau `$P3_LABELS_CSV`) bila ada. Formatnya: CSV dengan `doc_id` ditambah kolom label (`topic`, `sentiment`, `stance`).
+
+Untuk topik Person 2, bagian 10 menghitung dua hal:
+- **Konvergensi per dokumen** → `framing_topic_convergence.csv`: apakah dokumen di topik tertentu lebih sering mendapat kode framing yang sepadan.
+- **Triangulasi skala korpus** → `framing_topic_triangulation.csv`: pola antarstrata topik vs kode framing.
+
+Pemetaan topik ke kode (`TOPIC_MAP` di notebook) dibuat dari label topik dan perlu dikonfirmasi Person 2.
+
+`fa.load_topics()` memperbaiki 2.003 baris di versi `topic_assignments.csv` per 30 Nov 2026. Di baris itu (topik 2, 22, 23, 24, yang labelnya mengandung koma), seluruh isi baris tersimpan sebagai satu kolom. Pembacaan `pd.read_csv` biasa akan kehilangan keempat topik tersebut.
 
 **Catatan untuk semua analisis:** akun X `a18a76622c79b435` adalah bot AI (21 balasan di populasi Karo X). Akun ini sebaiknya dikeluarkan dari analisis sentimen, stance, dan statistik deskriptif.
