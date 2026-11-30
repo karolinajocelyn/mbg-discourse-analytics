@@ -41,3 +41,19 @@ def test_build_bertopic_uses_min_samples_from_config():
     cfg = load_topic_config(REPO / "config/topic_modeling.yaml")
     cfg["hdbscan"]["min_samples"] = 7
     assert build_bertopic(cfg).hdbscan_model.min_samples == 7
+
+
+def test_embed_cache_recomputes_when_texts_change(tmp_path):
+    enc = FakeEnc()
+    p = tmp_path / "e.npz"
+    embed_corpus(["a", "b"], ["d1", "d2"], "m", p, encoder=enc)
+    embed_corpus(["a", "B"], ["d1", "d2"], "m", p, encoder=enc)
+    assert enc.calls == 2
+
+
+def test_embed_cache_recomputes_when_model_changes(tmp_path):
+    enc = FakeEnc()
+    p = tmp_path / "e.npz"
+    embed_corpus(["a", "b"], ["d1", "d2"], "m1", p, encoder=enc)
+    embed_corpus(["a", "b"], ["d1", "d2"], "m2", p, encoder=enc)
+    assert enc.calls == 2

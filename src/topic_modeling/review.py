@@ -16,10 +16,23 @@ def make_review_table(model_name: str, words: dict[int, list[str]], sizes: dict[
     return pd.DataFrame(rows).reindex(columns=REVIEW_COLUMNS)
 
 
-def load_review(path: str | Path, model_name: str | None = None) -> pd.DataFrame:
-    r = pd.read_csv(path, dtype={"label_final": "string", "nilai_final": "string"}, keep_default_na=True)
+def load_review(path: str | Path, model_name: str | None = None,
+                current_counts: dict[int, int] | None = None) -> pd.DataFrame:
+    """Muat review dan tolak bila belum lengkap, bila merge_ke tidak valid, atau (dengan current_counts =
+    {topik: jumlah dokumen} dari model yang baru dijalankan) bila review milik run/model lain."""
+    r = pd.read_csv(path, dtype={"label_final": "string", "nilai_final": "string", "merge_ke": "string"},
+                    keep_default_na=True)
     if model_name is not None:
         r = r[r.model == model_name].reset_index(drop=True)
+        if r.empty:
+            raise ValueError(f"tidak ada baris review untuk model '{model_name}'")
+    if current_counts is not None:
+        have = dict(zip(r.topic.astype(int), r.n.astype(int)))
+        diff = sorted(set(have) ^ set(current_counts)) + sorted(
+            t for t in set(have) & set(current_counts) if have[t] != current_counts[t])
+        if diff:
+            raise ValueError(f"review tidak cocok dengan model yang baru dijalankan (topik/jumlah dokumen berbeda: "
+                             f"{diff}); buat ulang review untuk run ini")
     blank = r.label_final.fillna("").str.strip() == ""
     bad = ~r.nilai_final.fillna("").str.strip().isin(NILAI)
     problems = r[blank | bad]
@@ -28,7 +41,16 @@ def load_review(path: str | Path, model_name: str | None = None) -> pd.DataFrame
         raise ValueError(f"review belum lengkap (label_final kosong atau nilai_final bukan "
                          f"{sorted(NILAI)}): {where}")
     r["nilai_final"] = r.nilai_final.str.strip()
-    r["merge_ke"] = pd.to_numeric(r.merge_ke, errors="coerce").astype("Int64")
+    raw = r.merge_ke.fillna("").str.strip()
+    num = pd.to_numeric(raw.where(raw != ""), errors="coerce")
+    valid_target = [pd.isna(k) or (float(k).is_integer() and int(k) != t and int(k) in set(r[r.model == m].topic))
+                    for m, t, k in zip(r.model, r.topic, num)]
+    bad_merge = ((raw != "") & num.isna()) | ~pd.Series(valid_target)
+    if bad_merge.any():
+        where = "; ".join(f"{m} topik {t} -> {k!r}" for m, t, k in
+                          zip(r.model[bad_merge], r.topic[bad_merge], raw[bad_merge]))
+        raise ValueError(f"merge_ke tidak valid (harus nomor topik lain yang ada): {where}")
+    r["merge_ke"] = num.astype("Int64")
     return r
 
 

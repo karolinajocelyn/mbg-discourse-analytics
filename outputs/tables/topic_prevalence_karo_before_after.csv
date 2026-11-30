@@ -1,0 +1,93 @@
+﻿platform,after_health_report,label,n,share
+x,False,(outlier),17,0.024853801169590642
+x,False,Debat antarkomentator (balasan @user),3,0.0043859649122807015
+x,False,"Kasus Berastagi: kronologi, korban, uji lab",52,0.07602339181286549
+x,False,Keamanan makanan dan pengelolaan penyajian,1,0.0014619883040935672
+x,False,Kemarahan atas anak jadi korban,25,0.03654970760233918
+x,False,Keprihatinan atas keselamatan dan masa depan anak,11,0.01608187134502924
+x,False,"Keracunan berulang, seruan sekolah menolak",22,0.03216374269005848
+x,False,Kondisi korban: klaim dan klarifikasi RSCM,52,0.07602339181286549
+x,False,Kritik atas keracunan MBG berulang,32,0.04678362573099415
+x,False,Kritik terhadap pemerintah dan rezim,4,0.005847953216374269
+x,False,"Larang anak makan MBG, sindiran menu",8,0.011695906432748537
+x,False,Pemberitaan keracunan massal siswa,284,0.4152046783625731
+x,False,Pemborosan anggaran dan uang rakyat,0,0.0
+x,False,Penindakan dan pertanggungjawaban BGN/SPPG,78,0.11403508771929824
+x,False,Pertanyaan siapa yang bertanggung jawab,3,0.0043859649122807015
+x,False,Reaksi campuran terhadap korban dan pejabat,8,0.011695906432748537
+x,False,Reaksi singkat: marah dan sindiran,19,0.027777777777777776
+x,False,Seruan sekolah menolak MBG,4,0.005847953216374269
+x,False,"Sindiran 'makan beracun', keracunan berulang",26,0.038011695906432746
+x,False,Tuntutan penghentian MBG,28,0.04093567251461988
+x,False,Tuntutan proses hukum dan pidana,4,0.005847953216374269
+x,False,Tuntutan tanggung jawab Presiden Prabowo,3,0.0043859649122807015
+x,False,Usulan alternatif bantuan dan pelaksanaan MBG,0,0.0
+x,True,(outlier),41,0.054376657824933686
+x,True,Debat antarkomentator (balasan @user),0,0.0
+x,True,"Kasus Berastagi: kronologi, korban, uji lab",58,0.07692307692307693
+x,True,Keamanan makanan dan pengelolaan penyajian,2,0.002652519893899204
+x,True,Kemarahan atas anak jadi korban,27,0.03580901856763926
+x,True,Keprihatinan atas keselamatan dan masa depan anak,21,0.027851458885941646
+x,True,"Keracunan berulang, seruan sekolah menolak",11,0.014588859416445624
+x,True,Kondisi korban: klaim dan klarifikasi RSCM,294,0.38992042440318303
+x,True,Kritik atas keracunan MBG berulang,11,0.014588859416445624
+x,True,Kritik terhadap pemerintah dan rezim,2,0.002652519893899204
+x,True,"Larang anak makan MBG, sindiran menu",5,0.006631299734748011
+x,True,Pemberitaan keracunan massal siswa,125,0.16578249336870027
+x,True,Pemborosan anggaran dan uang rakyat,1,0.001326259946949602
+x,True,Penindakan dan pertanggungjawaban BGN/SPPG,60,0.07957559681697612
+x,True,Pertanyaan siapa yang bertanggung jawab,1,0.001326259946949602
+x,True,Reaksi campuran terhadap korban dan pejabat,3,0.003978779840848806
+x,True,Reaksi singkat: marah dan sindiran,29,0.038461538461538464
+x,True,Seruan sekolah menolak MBG,3,0.003978779840848806
+x,True,"Sindiran 'makan beracun', keracunan berulang",22,0.029177718832891247
+x,True,Tuntutan penghentian MBG,25,0.033156498673740056
+x,True,Tuntutan proses hukum dan pidana,9,0.011936339522546418
+x,True,Tuntutan tanggung jawab Presiden Prabowo,2,0.002652519893899204
+x,True,Usulan alternatif bantuan dan pelaksanaan MBG,2,0.002652519893899204
+youtube,True,(outlier),406,0.05842567275867031
+youtube,True,Debat antarkomentator (balasan @user),159,0.022880990070513745
+youtube,True,"Kasus Berastagi: kronologi, korban, uji lab",46,0.006619657504676932
+youtube,True,Keamanan makanan dan pengelolaan penyajian,283,0.04072528421355591
+youtube,True,Kemarahan atas anak jadi korban,321,0.04619369693481076
+youtube,True,Keprihatinan atas keselamatan dan masa depan anak,488,0.07022593178874659
+youtube,True,"Keracunan berulang, seruan sekolah menolak",123,0.017700388545114406
+youtube,True,Kondisi korban: klaim dan klarifikasi RSCM,67,0.00964167506115988
+youtube,True,Kritik atas keracunan MBG berulang,212,0.03050798676068499
+youtube,True,Kritik terhadap pemerintah dan rezim,287,0.041300906605266946
+youtube,True,"Larang anak makan MBG, sindiran menu",188,0.027054252410418766
+youtube,True,Pemberitaan keracunan massal siswa,66,0.009497769463232119
+youtube,True,Pemborosan anggaran dan uang rakyat,199,0.02863721398762412
+youtube,True,Penindakan dan pertanggungjawaban BGN/SPPG,58,0.008346524679810044
+youtube,True,Pertanyaan siapa yang bertanggung jawab,198,0.02849330838969636
+youtube,True,Reaksi campuran terhadap korban dan pejabat,801,0.11526838394013528
+youtube,True,Reaksi singkat: marah dan sindiran,688,0.09900705137429847
+youtube,True,Seruan sekolah menolak MBG,124,0.017844294143042165
+youtube,True,"Sindiran 'makan beracun', keracunan berulang",477,0.06864297021154123
+youtube,True,Tuntutan penghentian MBG,1062,0.15282774499928048
+youtube,True,Tuntutan proses hukum dan pidana,311,0.04475464095553317
+youtube,True,Tuntutan tanggung jawab Presiden Prabowo,337,0.048496186501654916
+youtube,True,Usulan alternatif bantuan dan pelaksanaan MBG,48,0.0069074687005324506
+youtube,False,(outlier),280,0.056703118671526935
+youtube,False,Debat antarkomentator (balasan @user),48,0.009720534629404616
+youtube,False,"Kasus Berastagi: kronologi, korban, uji lab",15,0.003037667071688943
+youtube,False,Keamanan makanan dan pengelolaan penyajian,251,0.05083029566626165
+youtube,False,Kemarahan atas anak jadi korban,270,0.054678007290400975
+youtube,False,Keprihatinan atas keselamatan dan masa depan anak,280,0.056703118671526935
+youtube,False,"Keracunan berulang, seruan sekolah menolak",135,0.027339003645200487
+youtube,False,Kondisi korban: klaim dan klarifikasi RSCM,8,0.0016200891049007696
+youtube,False,Kritik atas keracunan MBG berulang,175,0.03543944916970433
+youtube,False,Kritik terhadap pemerintah dan rezim,155,0.03138922640745241
+youtube,False,"Larang anak makan MBG, sindiran menu",134,0.02713649250708789
+youtube,False,Pemberitaan keracunan massal siswa,64,0.012960712839206157
+youtube,False,Pemborosan anggaran dan uang rakyat,128,0.025921425678412314
+youtube,False,Penindakan dan pertanggungjawaban BGN/SPPG,31,0.006277845281490482
+youtube,False,Pertanyaan siapa yang bertanggung jawab,146,0.029566626164439044
+youtube,False,Reaksi campuran terhadap korban dan pejabat,626,0.1267719724584852
+youtube,False,Reaksi singkat: marah dan sindiran,425,0.08606723369785338
+youtube,False,Seruan sekolah menolak MBG,91,0.018428513568246253
+youtube,False,"Sindiran 'makan beracun', keracunan berulang",474,0.0959902794653706
+youtube,False,Tuntutan penghentian MBG,687,0.1391251518833536
+youtube,False,Tuntutan proses hukum dan pidana,286,0.05791818550020251
+youtube,False,Tuntutan tanggung jawab Presiden Prabowo,185,0.0374645605508303
+youtube,False,Usulan alternatif bantuan dan pelaksanaan MBG,44,0.008910490076954233

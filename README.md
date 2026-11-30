@@ -73,6 +73,8 @@ src/anmedsos_prep/      paket preprocessing (load, scope, text, dedup, quality, 
 tests/                  pytest + proyek mini sintetis (tanpa data asli)
 notebooks/eda_qa.ipynb  EDA, hanya membaca processed/latest/
 notebooks/01_*, 02_*    TK-3: validasi data & analitik deskriptif (lihat bagian 3)
+notebooks/03_*          TK-3: topic modeling BERTopic + LDA pembanding (lihat bagian 3)
+src/topic_modeling/     paket topic modeling (data, metrik, BERTopic, LDA, review label, plot); config/topic_modeling.yaml
 outputs/                TK-3: tabel (tables/), gambar (figures/), laporan validasi (validation/); private/ tidak di-commit
 reports/                TK-3: draf tulisan laporan per bagian (lokal, tidak di-commit)
 x/                      collector X: x_counts.py, x_collect.py, x_context.py, x_verify.py, x_inspect.py, x_pilot.py
@@ -243,6 +245,34 @@ jupyter nbconvert --to notebook --execute --inplace 01_data_validation.ipynb 02_
 |---|---|---|
 | `01_data_validation.ipynb` | struktur & tipe data, jumlah per view, missing, duplikat, record invalid, konsistensi waktu WIB, rekonsiliasi attrition, kesiapan RQ1–RQ3, ukuran sensitivitas | `outputs/validation/validation_report.md`, `outputs/tables/validation_*.csv` |
 | `02_descriptive_analytics.ipynb` | profil dataset, temporal 45 hari, puncak & peluruhan, X vs YouTube, Karo sebelum/sesudah 8 Sep 2026, engagement | `outputs/tables/desc_*.csv`, `outputs/figures/fig1–fig5*.png`, `outputs/private/` (berisi teks, tidak di-commit) |
+
+### Topic modeling (`03_topic_modeling.ipynb`)
+
+```powershell
+pip install -e ".[analysis]"      # sekali: BERTopic, sentence-transformers, UMAP, HDBSCAN, gensim, matplotlib (CPU)
+jupyter nbconvert --to notebook --execute --inplace --ExecutePreprocessor.timeout=3600 notebooks/03_topic_modeling.ipynb
+```
+
+Semua parameter (seed 42, sampel latih, UMAP/HDBSCAN, stopword, LDA, ambang perbandingan) ada di
+`config/topic_modeling.yaml`, beserta alasan pemilihannya. Notebook punya **gerbang review**:
+
+1. Run pertama (± 15–20 menit di CPU; embedding di-cache di `outputs/private/`) melatih BERTopic dan LDA, lalu
+   menulis `outputs/private/topic_review.csv` (kata kunci + contoh dokumen per topik, draf label) dan **berhenti**
+   di sel gerbang.
+2. Reviewer mengisi `label_final`, `nilai_final` (jelas/samar/noise), `kategori_final`, `merge_ke`, `relevan_rq`,
+   `is_noise`, `catatan_reviewer` setelah membaca contoh dokumen (draf label dibuat dengan bantuan AI).
+3. Run ulang: notebook memilih model, menerapkan label, menghitung prevalensi, dan membuat gambar.
+
+> **Reprodusibilitas lintas OS.** Hasil topik identik bila dijalankan ulang di lingkungan yang sama (Windows, venv
+> proyek; diuji dua kali, keluaran byte-identik). Di Linux/WSL dengan versi paket dan embedding yang sama, UMAP/HDBSCAN
+> menghasilkan topik berbeda (uji: 24 vs 25 topik). Gerbang review menolak review yang tidak cocok dengan model yang
+> baru dijalankan, jadi run di OS lain membutuhkan review label baru.
+
+| Output | Isi |
+|---|---|
+| `outputs/tables/topic_*.csv` | ringkasan korpus, outlier, cek lokasi, sensitivitas, sweep LDA, perbandingan model, info topik, prevalensi (per dokumen, per video, tanpa video capped), bersama/dominan, tren Karo |
+| `outputs/figures/topic_*.png` | peta antartopik, kata kunci, heatmap prevalensi, Karo vs Sukoharjo, tren Karo, sebelum/sesudah 8 Sep, BERTopic vs LDA |
+| `outputs/private/` (tidak di-commit) | embedding, model, file review, contoh dokumen, `topic_assignments.csv` (topik per `doc_id`, dibagikan ke anggota tim lewat Drive) |
 
 **Definisi waktu bersama.** "Lima fase" = `segmen` S1–S5 (9 hari per segmen sejak insiden, WIB). `phase`
 (awal 0–8 / tengah 9–25 / lanjut 26–44) dipakai sebagai pelengkap; batas hari ke-26 = laporan dampak kesehatan Karo

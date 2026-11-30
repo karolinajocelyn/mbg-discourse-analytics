@@ -51,3 +51,30 @@ def test_label_rate_and_merges(tmp_path):
 def test_apply_merges_resolves_chain():
     r = pd.DataFrame({"topic": [0, 1, 2], "merge_ke": pd.array([pd.NA, 0, 1], dtype="Int64")})
     assert apply_merges(pd.Series([2, 1, 0]), r).tolist() == [0, 0, 0]
+
+
+def test_load_review_rejects_review_from_another_model_run(tmp_path):
+    p = tmp_path / "r.csv"
+    _rev().to_csv(p, index=False)
+    assert len(load_review(p, "bertopic", current_counts={0: 5, 1: 3})) == 2
+    with pytest.raises(ValueError, match="2"):             # topik baru 2 tidak ada di review
+        load_review(p, "bertopic", current_counts={0: 5, 1: 3, 2: 4})
+    with pytest.raises(ValueError, match="1"):             # ukuran topik 1 berbeda -> review milik run lain
+        load_review(p, "bertopic", current_counts={0: 5, 1: 9})
+
+
+def test_load_review_rejects_invalid_merge_target(tmp_path):
+    p = tmp_path / "r.csv"
+    _rev(merge_ke=["6a", None]).to_csv(p, index=False)
+    with pytest.raises(ValueError, match="merge_ke"):
+        load_review(p, "bertopic")
+    _rev(merge_ke=[99, None]).to_csv(p, index=False)
+    with pytest.raises(ValueError, match="merge_ke"):
+        load_review(p, "bertopic")
+
+
+def test_load_review_rejects_unknown_model_name(tmp_path):
+    p = tmp_path / "r.csv"
+    _rev().to_csv(p, index=False)
+    with pytest.raises(ValueError, match="bertopik"):
+        load_review(p, "bertopik")

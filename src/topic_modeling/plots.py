@@ -31,15 +31,21 @@ def intertopic_coords(topic_embs: np.ndarray, seed: int) -> np.ndarray:
                 init="random").fit_transform(topic_embs)
 
 
-def plot_intertopic(coords, sizes, labels, path):
-    fig, ax = plt.subplots(figsize=(9, 7))
+def plot_intertopic(coords, sizes, labels, path, ids=None):
+    """Gelembung diberi nomor topik (`ids`; default 1..n) karena label panjang saling tumpang tindih; daftar
+    nomor → label di sisi kanan."""
+    ids = list(ids) if ids is not None else list(range(1, len(labels) + 1))
+    fig, ax = plt.subplots(figsize=(13, 7))
+    fig.subplots_adjust(right=0.62)
     s = np.asarray(sizes, dtype=float)
     ax.scatter(coords[:, 0], coords[:, 1], s=40 + 2000 * s / s.max(), alpha=0.45, color="#4C72B0",
                edgecolor="white")
-    for (x, y), lab in zip(coords, labels):
-        ax.annotate(lab, (x, y), fontsize=8, ha="center", va="center")
+    for i, (x, y) in zip(ids, coords):
+        ax.annotate(str(i), (x, y), fontsize=8, ha="center", va="center", fontweight="bold")
     ax.set_title("Peta jarak antartopik (ukuran = jumlah dokumen)")
     ax.set_xticks([]), ax.set_yticks([])
+    fig.text(0.64, 0.88, "\n".join(f"{i}. {lab}" for i, lab in zip(ids, labels)), fontsize=8, va="top",
+             linespacing=1.5)
     return _save(fig, path)
 
 

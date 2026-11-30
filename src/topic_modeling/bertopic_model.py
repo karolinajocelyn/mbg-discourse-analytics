@@ -6,19 +6,23 @@ import numpy as np
 
 def embed_corpus(texts: list[str], doc_ids: list[str], model_name: str, cache_path: str | Path,
                  batch_size: int = 64, encoder=None) -> np.ndarray:
-    """Embedding dengan cache .npz; cache dipakai hanya bila doc_ids sama persis (termasuk urutan)."""
+    """Embedding dengan cache .npz; cache dipakai hanya bila doc_ids (termasuk urutan), nama model, dan isi teks
+    sama persis (hash) -- data TK-2 baru, aturan masking baru, atau model lain selalu menghitung ulang."""
+    import hashlib
     cache_path = Path(cache_path)
     ids = np.asarray(doc_ids, dtype=str)
+    key = hashlib.sha256(("".join(map(str, texts)) + "" + model_name).encode("utf-8")).hexdigest()
     if cache_path.exists():
         z = np.load(cache_path, allow_pickle=False)
-        if z["doc_ids"].shape == ids.shape and (z["doc_ids"] == ids).all():
+        if ("key" in z and str(z["key"]) == key and z["doc_ids"].shape == ids.shape
+                and (z["doc_ids"] == ids).all()):
             return z["embeddings"]
     if encoder is None:
         from sentence_transformers import SentenceTransformer
         encoder = SentenceTransformer(model_name, device="cpu")
     emb = np.asarray(encoder.encode(list(texts), batch_size=batch_size, show_progress_bar=True), dtype="float32")
     cache_path.parent.mkdir(parents=True, exist_ok=True)
-    np.savez(cache_path, embeddings=emb, doc_ids=ids)
+    np.savez(cache_path, embeddings=emb, doc_ids=ids, key=np.asarray(key))
     return emb
 
 
