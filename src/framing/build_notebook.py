@@ -14,7 +14,7 @@ cells = [
     code("import os, sys\nfrom pathlib import Path\nimport pandas as pd, matplotlib.pyplot as plt\n\n"
          "ROOT = Path.cwd().parent if Path.cwd().name == 'notebooks' else Path.cwd()\n"
          "sys.path.insert(0, str(ROOT / 'src' / 'framing'))\n"
-         "import framing_analysis as fa\n\n"
+         "import framing_analysis as fa\nfrom scipy.stats import fisher_exact\n\n"
          "XLSX = Path(os.environ.get('FRAMING_XLSX', ROOT / 'outputs/private/framing/framing_coding_sheet_after_coding.xlsx'))\n"
          "PROCESSED = Path(os.environ.get('ANMEDSOS_PROCESSED', ROOT / 'processed' / 'latest'))   # output pipeline TK-2\n"
          "TAB, FIG = ROOT / 'outputs/tables', ROOT / 'outputs/figures'\n"
@@ -179,14 +179,46 @@ cells = [
          "    tri = fa.topic_triangulation(T, A, TOPIC_MAP)\n"
          "    tri.to_csv(TAB / 'framing_topic_triangulation.csv', index=False)\n"
          "    display(tri.pivot(index='strata', columns='kode', values=['pct_kode_sampel', 'pct_topik_korpus']).reindex(fa.GROUP_ORDER))"),
-    md("### 10c. Label Person 3 (sentimen/stance)\nAkan dijalankan bila file tersedia."),
+    md("### 10c. Stance dan sentimen Person 3\n"
+       "Label otomatis Person 3 (`v_stance`) digabung dengan kode framing manual. Tiga pertanyaan:\n\n"
+       "1. **Cek silang:** dokumen yang secara eksplisit menuntut penghentian (`HENTIKAN`) seharusnya ber-stance *oppose*.\n"
+       "2. **Kritik ≠ penolakan:** apakah dokumen yang mengkritik (menyalahkan pihak atau menuntut investigasi/"
+       "akuntabilitas/evaluasi/kompensasi) tanpa menuntut penghentian juga ber-stance *oppose*?\n"
+       "3. **Level kegagalan × stance:** apakah bingkai sistemik lebih sering *oppose* daripada bingkai individu/institusi?"),
     code("P3_LABELS = Path(os.environ.get('P3_LABELS_CSV', ROOT / 'outputs/tables/sentiment_stance.csv'))   # dari Person 3\n"
-         "if P3_LABELS.exists():\n"
-         "    J = A.merge(pd.read_csv(P3_LABELS, encoding='utf-8-sig'), on='doc_id', how='left')\n"
-         "    if 'stance' in J:\n"
-         "        display(pd.crosstab(J.tuntutan_utama, J.stance, normalize='index').round(2))   # HENTIKAN vs oppose?\n"
+         "if not P3_LABELS.exists():\n"
+         "    print('belum ada:', P3_LABELS)\n"
          "else:\n"
-         "    print('belum ada:', P3_LABELS)"),
+         "    S = pd.read_csv(P3_LABELS, encoding='utf-8-sig')\n"
+         "    AS = A.merge(S[['doc_id', 'sentiment', 'stance']], on='doc_id', how='left')\n"
+         "    print('dokumen tanpa stance:', AS.stance.isna().sum())\n"
+         "    has = lambda code: AS.tuntutan_utama.eq(code) | AS.tuntutan_lain.str.split('|').apply(lambda xs: code in xs)\n"
+         "    stop, cont = has('HENTIKAN'), has('LANJUTKAN')\n"
+         "    crit = ((AS.resp_utama != 'NONE') | AS.tuntutan_utama.isin(['INVESTIGASI', 'AKUNTABILITAS', 'EVALUASI', 'KOMPENSASI'])) & ~stop\n"
+         "    groups = {'tuntutan HENTIKAN': stop, 'tuntutan LANJUTKAN': cont, 'kritik tanpa tuntutan henti': crit,\n"
+         "              'frame SISTEMIK': AS.frame.eq('SISTEMIK'), 'frame INDIVIDU/INSTITUSI': AS.frame.isin(['INDIVIDU', 'INSTITUSI']),\n"
+         "              'semua dokumen': AS.doc_id.notna()}\n"
+         "    xs = pd.DataFrame({g: (AS[m].stance.value_counts(normalize=True) * 100).reindex(['oppose', 'neutral', 'support']).fillna(0)\n"
+         "                       for g, m in groups.items()}).T.round(1)\n"
+         "    xs['n'] = [int(m.sum()) for m in groups.values()]\n"
+         "    xs.to_csv(TAB / 'framing_stance_crosstab.csv'); display(xs)\n"
+         "    sis, ind = AS[groups['frame SISTEMIK']].stance.eq('oppose'), AS[groups['frame INDIVIDU/INSTITUSI']].stance.eq('oppose')\n"
+         "    odds, p = fisher_exact([[sis.sum(), (~sis).sum()], [ind.sum(), (~ind).sum()]])\n"
+         "    print(f'oppose: SISTEMIK {sis.mean():.1%} vs INDIVIDU/INSTITUSI {ind.mean():.1%}; odds ratio {odds:.1f}, p Fisher {p:.4f}')\n"
+         "    display((pd.crosstab(AS.tuntutan_utama, AS.stance, normalize='index') * 100).round(1).assign(n=AS.tuntutan_utama.value_counts()))"),
+    md("#### Efek konten tidak autentik pada label Person 3 (X Karo, sebelum 8 September)"),
+    code("if P3_LABELS.exists():\n"
+         "    VS = pd.read_parquet(PROCESSED / 'views/v_stance.parquet', columns=['doc_id', 'platform', 'kasus', 'after_health_report', 'author_hash'])\n"
+         "    K = VS.merge(S, on='doc_id')\n"
+         "    K = K[(K.platform == 'x') & (K.kasus == 'karo') & (K.after_health_report == False)]\n"
+         "    rows = []\n"
+         "    for name, d in [('dengan bot + kampanye', K), ('tanpa bot + kampanye', K[~K.doc_id.isin(CAMPAIGN) & ~K.author_hash.isin(BOT_AUTHORS)])]:\n"
+         "        r = {'versi': name, 'n': len(d)}\n"
+         "        r.update({f'stance_{k}': v for k, v in (d.stance.value_counts(normalize=True) * 100).round(1).items()})\n"
+         "        r.update({f'sentimen_{k}': v for k, v in (d.sentiment.value_counts(normalize=True) * 100).round(1).items()})\n"
+         "        rows.append(r)\n"
+         "    eff = pd.DataFrame(rows); eff.to_csv(TAB / 'framing_p3_inauthentic_effect.csv', index=False); display(eff)\n"
+         "    print('label P3 untuk tweet kampanye:', K[K.doc_id.isin(CAMPAIGN)].stance.value_counts().to_dict(), K[K.doc_id.isin(CAMPAIGN)].sentiment.value_counts().to_dict())"),
 ]
 nb = nbf.v4.new_notebook(cells=cells, metadata={"kernelspec": {"name": "python3", "display_name": "Python 3",
                                                                "language": "python"}})
