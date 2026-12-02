@@ -1,0 +1,47 @@
+﻿platform,label,share_karo,share_sukoharjo,diff_pp,ratio,status
+x,(outlier),0.0403,0.0142,0.0261,2.8368,lainnya
+x,Debat antarkomentator (balasan @user),0.0021,0.0047,-0.0027,2.2717,lainnya
+x,"Kasus Berastagi: kronologi, korban, uji lab",0.0765,0.0308,0.0457,2.4831,bersama
+x,Keamanan makanan dan pengelolaan penyajian,0.0021,0.1066,-0.1045,51.1137,dominan_sukoharjo
+x,Kemarahan atas anak jadi korban,0.0362,0.0427,-0.0065,1.1795,bersama
+x,Keprihatinan atas keselamatan dan masa depan anak,0.0223,0.0284,-0.0062,1.2778,lainnya
+x,"Keracunan berulang, seruan sekolah menolak",0.0229,0.0332,-0.0102,1.4456,lainnya
+x,Kondisi korban: klaim dan klarifikasi RSCM,0.2406,0.0047,0.2359,50.7691,dominan_karo
+x,Kritik atas keracunan MBG berulang,0.0299,0.0024,0.0275,12.6189,lainnya
+x,Kritik terhadap pemerintah dan rezim,0.0042,0.0024,0.0018,1.7608,lainnya
+x,"Larang anak makan MBG, sindiran menu",0.009,0.019,-0.0099,2.097,lainnya
+x,Pemberitaan keracunan massal siswa,0.2844,0.4526,-0.1682,1.5913,bersama
+x,Pemborosan anggaran dan uang rakyat,0.0007,0.019,-0.0183,27.2607,lainnya
+x,Penindakan dan pertanggungjawaban BGN/SPPG,0.096,0.0379,0.0581,2.5311,dominan_karo
+x,Pertanyaan siapa yang bertanggung jawab,0.0028,0.0118,-0.0091,4.2595,lainnya
+x,Reaksi campuran terhadap korban dan pejabat,0.0076,0.0,0.0076,inf,lainnya
+x,Reaksi singkat: marah dan sindiran,0.0334,0.0237,0.0097,1.4086,lainnya
+x,Seruan sekolah menolak MBG,0.0049,0.0,0.0049,inf,lainnya
+x,"Sindiran 'makan beracun', keracunan berulang",0.0334,0.1066,-0.0733,3.1946,dominan_sukoharjo
+x,Tuntutan penghentian MBG,0.0369,0.0427,-0.0058,1.1573,bersama
+x,Tuntutan proses hukum dan pidana,0.009,0.0,0.009,inf,lainnya
+x,Tuntutan tanggung jawab Presiden Prabowo,0.0035,0.0095,-0.006,2.7261,lainnya
+x,Usulan alternatif bantuan dan pelaksanaan MBG,0.0014,0.0071,-0.0057,5.1114,lainnya
+youtube,(outlier),0.0577,0.0692,-0.0115,1.1995,bersama
+youtube,Debat antarkomentator (balasan @user),0.0174,0.0467,-0.0293,2.6821,lainnya
+youtube,"Kasus Berastagi: kronologi, korban, uji lab",0.0051,0.0017,0.0035,3.0764,lainnya
+youtube,Keamanan makanan dan pengelolaan penyajian,0.0449,0.1384,-0.0935,3.0819,dominan_sukoharjo
+youtube,Kemarahan atas anak jadi korban,0.0497,0.0175,0.0322,2.8387,lainnya
+youtube,Keprihatinan atas keselamatan dan masa depan anak,0.0646,0.0392,0.0254,1.6482,bersama
+youtube,"Keracunan berulang, seruan sekolah menolak",0.0217,0.0117,0.01,1.8588,lainnya
+youtube,Kondisi korban: klaim dan klarifikasi RSCM,0.0063,0.0,0.0063,inf,lainnya
+youtube,Kritik atas keracunan MBG berulang,0.0326,0.0008,0.0317,39.0353,lainnya
+youtube,Kritik terhadap pemerintah dan rezim,0.0372,0.0309,0.0063,1.2049,bersama
+youtube,"Larang anak makan MBG, sindiran menu",0.0271,0.0042,0.0229,6.4958,lainnya
+youtube,Pemberitaan keracunan massal siswa,0.0109,0.0158,-0.0049,1.449,lainnya
+youtube,Pemborosan anggaran dan uang rakyat,0.0275,0.0734,-0.0459,2.668,lainnya
+youtube,Penindakan dan pertanggungjawaban BGN/SPPG,0.0075,0.0033,0.0042,2.2443,lainnya
+youtube,Pertanyaan siapa yang bertanggung jawab,0.0289,0.0601,-0.0311,2.075,lainnya
+youtube,Reaksi campuran terhadap korban dan pejabat,0.12,0.1376,-0.0176,1.1463,bersama
+youtube,Reaksi singkat: marah dan sindiran,0.0936,0.0792,0.0144,1.1817,bersama
+youtube,Seruan sekolah menolak MBG,0.0181,0.0309,-0.0128,1.7061,lainnya
+youtube,"Sindiran 'makan beracun', keracunan berulang",0.08,0.0884,-0.0084,1.105,bersama
+youtube,Tuntutan penghentian MBG,0.1471,0.0217,0.1255,6.7852,dominan_karo
+youtube,Tuntutan proses hukum dan pidana,0.0502,0.025,0.0252,2.0072,lainnya
+youtube,Tuntutan tanggung jawab Presiden Prabowo,0.0439,0.0175,0.0264,2.5073,lainnya
+youtube,Usulan alternatif bantuan dan pelaksanaan MBG,0.0077,0.0867,-0.079,11.2072,dominan_sukoharjo

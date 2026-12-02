@@ -1,0 +1,5 @@
+n_neighbors,min_cluster_size,utama,n_topik,pct_outlier,c_v,c_npmi,diversity,ari_vs_utama
+5,50,False,33,30.5,0.604,0.096,0.252,0.732
+5,80,True,25,24.4,0.582,0.061,0.232,1.0
+15,50,False,34,36.8,0.557,0.04,0.282,0.208
+15,80,False,23,33.6,0.58,0.053,0.277,0.258
