@@ -91,6 +91,14 @@ def _match_any(patterns, text):
     return any(re.search(p, text) for p in patterns or [])
 
 
+def _is_excluded(t, kasus, rules, common):
+    """Lokasi salah (wrong_location) atau off_topic tanpa istilah keracunan."""
+    if _match_any(rules.get("wrong_location", {}).get(kasus), t):
+        return True
+    off = rules.get("off_topic")
+    return bool(off) and _match_any(off, t) and not re.search(common["poisoning"], t)
+
+
 def text_relevance(x, cfg, context_text=None):
     """Tandai relevansi tweet X. Tidak membuang baris (D5).
 
@@ -105,7 +113,9 @@ def text_relevance(x, cfg, context_text=None):
         t = _lower(text) + " " + str(tags or "").replace("|", " ")
         is_program = bool(re.search(common["program"], t) or re.search(common["poisoning"], t))
         other = bool(re.search(rules["other_cases"].get(kasus, "(?!x)x"), t))
-        if _match_any(rules["case"].get(kasus), t):
+        if _is_excluded(t, kasus, rules, common):
+            reasons.append("excluded")
+        elif _match_any(rules["case"].get(kasus), t):
             reasons.append("keyword_case")
         elif _match_any(rules.get("incident_early", {}).get(kasus), t):
             reasons.append("incident_early" if (0 <= day < early and is_program and not other) else "ambiguous")
@@ -125,7 +135,8 @@ def text_relevance(x, cfg, context_text=None):
     for _ in range(5):   # beberapa putaran agar rantai reply ikut terangkat
         relevant = set(x.tweet_id[x.relevance_reason.isin(RELEVANT_X_REASONS)])
         changed = False
-        for idx in x.index[~x.relevance_reason.isin(RELEVANT_X_REASONS)]:
+        candidates = ~x.relevance_reason.isin(RELEVANT_X_REASONS + ("excluded",))
+        for idx in x.index[candidates]:
             refs = [x.at[idx, "replied_to_id"], x.at[idx, "quoted_id"], x.at[idx, "conversation_id"]]
             refs = [r for r in refs if isinstance(r, str) and r != x.at[idx, "tweet_id"]]
             hit = any(r in relevant and kasus_of.get(r) == x.at[idx, "kasus"] for r in refs)

@@ -1,0 +1,110 @@
+,dtype,platform,keterangan
+doc_id,string,X/YT,ID dokumen: x_<tweet_id> atau yt_<comment_id>
+platform,str,X/YT,x | youtube
+kasus,str,X/YT,sukoharjo | karo
+doc_type,str,X/YT,original/reply/quote/quote_reply (X); yt_comment/yt_reply (YT)
+source_id,string,X/YT,tweet_id atau comment_id asli
+thread_id,string,X/YT,X: conversation_id; YT: comment_id komentar utama
+parent_id,string,X/YT,X: ID tweet yang dibalas; YT: comment_id induk (reply)
+quoted_id,string,X,ID tweet yang dikutip
+video_id,str,YT,ID video
+query_ids,str,X,kueri X yang menemukan tweet (gabungan terurut)
+primary_query,str,X,kueri prioritas pertama (config x.queries) untuk bobot cakupan
+n_source_files,float64,X,jumlah file raw yang memuat tweet ini
+author_hash,string,X/YT,sha256(salt + id akun)[:16]; X dan YT memakai ruang ID berbeda
+in_reply_to_hash,string,X,hash akun yang dibalas
+created_at,datetime64[us],X/YT,waktu unggah (UTC)
+date_wib,str,X/YT,tanggal WIB
+hour_wib,int32,X/YT,jam WIB
+days_since_incident,float64,X/YT,"hari (pecahan) sejak insiden kasus, WIB"
+day,int64,X/YT,hari bulat sejak insiden (0-44)
+segmen,str,X/YT,"S1-S5, 9 hari per segmen"
+phase,str,X/YT,awal (0-8) / tengah (9-25) / lanjut (26-44); sama untuk kedua kasus
+days_since_health_report,float64,X/YT Karo,hari relatif terhadap laporan kesehatan 2026-09-08; negatif = sebelum
+after_health_report,boolean,X/YT Karo,True bila setelah laporan kesehatan; NA untuk Sukoharjo
+hours_since_video,float64,YT,umur video (jam) saat komentar ditulis
+text_raw_masked,str,X/YT,teks asli; hanya mention -> @user dan nama korban -> [KORBAN]. Untuk audit
+text_clean,str,X/YT,"untuk sentimen/emosi, stance, coding, embedding: emoji/kapital/tanda baca utuh"
+text_topic,str,X/YT,"untuk LDA/c-TF-IDF/frekuensi: lowercase, slang, stopword (negasi tetap), stem"
+text_topic_nostem,str,X/YT,text_topic tanpa stemming
+dup_key,str,X/YT,kunci deteksi duplikat (tanpa slang/stem)
+parent_text_clean,string,X/YT,text_clean tweet/komentar yang dibalas (konteks stance)
+quoted_text_clean,string,X,text_clean tweet yang dikutip
+context_required,boolean,X/YT,True untuk reply/quote
+context_available,boolean,X/YT,True bila tidak butuh konteks atau semua teks konteks tersedia & berisi
+video_title_masked,str,YT,"judul video, nama korban dimask"
+channel_type_norm,string,YT,media | kreator (Karo); NA untuk Sukoharjo
+video_relevance,str,YT,inti | inti_hari_awal | sub_kontroversi | tidak (aturan judul)
+video_relevance_rule,str,YT,pola yang cocok di relevance_rules.yaml
+relevan_lama,str,YT,label relevan lama dari kandidat (referensi saja)
+relevance_reason,str,X,keyword_case | incident_early | rscm_late | thread_context | ambiguous | excluded | none
+is_relevant,bool,X/YT,X: alasan relevan; YT: video_relevance di level utama
+lang,str,X,label bahasa dari X
+lang_ok,boolean,X,"lang in, atau teks berisi >= 3 stopword Indonesia"
+in_scope_main,bool,X/YT,relevan + bahasa OK (YT: inti/inti_hari_awal) -> dasar semua view utama
+hashtags,str,X,"hashtag dari entities (lowercase, '|')"
+n_urls,float64,X,jumlah URL
+has_media,boolean,X,punya lampiran media
+like_count,int64,X/YT,jumlah like (snapshot)
+reply_count,int64,X/YT,jumlah reply (snapshot)
+retweet_count,float64,X,jumlah retweet (snapshot)
+quote_count,float64,X,jumlah quote (snapshot)
+impression_count,float64,X,jumlah impresi (snapshot)
+engagement,int64,X/YT,X: like+retweet+quote+reply; YT: like+reply
+like_pct,float64,X/YT,persentil like dalam platform x kasus
+engagement_pct,float64,X/YT,persentil engagement dalam platform x kasus
+log1p_engagement,float64,X/YT,log(1 + engagement)
+metrics_snapshot_date,str,X/YT,"tanggal snapshot metrik (X: mtime file raw, proxy; YT: collected_at)"
+edit_count,float64,X,jumlah versi tweet (riwayat edit)
+is_maybe_truncated,boolean,X,teks diakhiri '…'
+possibly_sensitive,boolean,X,flag X possibly_sensitive
+batch,str,YT,awal (2026-10-21) | tambahan (scrape ulang video relevan=n)
+video_thread_capped,boolean,YT,video kena batas 500 thread (D12)
+video_coverage_ratio,float64,YT,komentar terambil / comment_count video
+comment_before_video,boolean,YT,timestamp komentar sebelum video terbit (premiere/upload ulang)
+coverage_weight,float64,X,"counts / terambil per (primary_query, hari UTC); >= 1"
+coverage_weight_approx,boolean,X,"True: bucket counts per hari UTC, bukan WIB"
+dup_group_id,string,X/YT,ID grup near-duplicate (per platform x kasus)
+is_dup_text,bool,X/YT,teks sama ditulis >= 2 akun
+is_self_repeat,bool,X/YT,akun yang sama menulis teks yang sama lagi
+is_copypasta,bool,X/YT,">= 3 akun, >= 10 token"
+is_news_headline_share,bool,X,judul berita (ber-URL) dibagikan >= 3 akun
+dup_keep,bool,X/YT,salinan pertama per grup duplikat (atau bukan duplikat)
+is_emoji_only,bool,X/YT,tanpa huruf; masuk view sentimen saja
+is_low_content,bool,X/YT,<= 2 token alfabet dan bukan slogan program
+is_slogan,bool,X/YT,"slogan pendek sah (stop mbg, makan beracun gratis, ...)"
+is_spam,bool,X/YT,judol/kontak/promo; dibuang dari semua view
+author_activity,int64,X/YT,jumlah dokumen akun ini di platform x kasus
+is_hyperactive_author,bool[pyarrow],X/YT,"aktivitas >= max(20, kuantil 99,5%)"
+is_very_long,bool,X/YT,panjang > p99 platform
+is_empty_topic,bool,X/YT,text_topic kosong
+n_chars,int64,X/YT,panjang text_clean
+n_tokens,int64,X/YT,jumlah token text_clean
+n_alpha_tokens,int64,X/YT,jumlah token alfabet >= 2 huruf
+n_sentences,int64,X/YT,jumlah kalimat
+n_connectives,int64,X/YT,"penanda argumen (RQ3, menunggu revisi D10)"
+connectives_per_100_tokens,float64,X/YT,n_connectives per 100 token (RQ3)
+has_question,bool,X/YT,mengandung '?' (RQ3)
+has_evidence_marker,bool,X/YT,angka/data/menurut/sumber (RQ3)
+any_kw_rq2,bool,X/YT,ada kata kunci RQ2 (pihak/penyebab/tuntutan)
+topic_sample,bool,X/YT,"masuk sampel topik (YT maks. 200 per video, D15)"
+in_v_volume,bool,X/YT,anggota view volume
+in_v_sentiment,bool,X/YT,anggota view sentimen
+in_v_stance,bool,X/YT,anggota view stance
+in_v_topic,bool,X/YT,anggota view topik
+in_v_rq2,bool,X/YT,anggota view RQ2
+kw_bgn,bool,X/YT,kata kunci RQ2 (regex)
+kw_sppg,bool,X/YT,kata kunci RQ2 (regex)
+kw_pemerintah,bool,X/YT,kata kunci RQ2 (regex)
+kw_sekolah,bool,X/YT,kata kunci RQ2 (regex)
+kw_pemda,bool,X/YT,kata kunci RQ2 (regex)
+kw_kualitas_makanan,bool,X/YT,kata kunci RQ2 (regex)
+kw_pengawasan,bool,X/YT,kata kunci RQ2 (regex)
+kw_korupsi,bool,X/YT,kata kunci RQ2 (regex)
+kw_tanggung_jawab,bool,X/YT,kata kunci RQ2 (regex)
+kw_kompensasi,bool,X/YT,kata kunci RQ2 (regex)
+kw_investigasi,bool,X/YT,kata kunci RQ2 (regex)
+kw_evaluasi,bool,X/YT,kata kunci RQ2 (regex)
+kw_hentikan,bool,X/YT,kata kunci RQ2 (regex)
+kw_lanjutkan,bool,X/YT,kata kunci RQ2 (regex)
+kw_kesehatan,bool,X/YT,kata kunci RQ2 (regex)

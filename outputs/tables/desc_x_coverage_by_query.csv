@@ -1,0 +1,5 @@
+query_id,counts,collected,counts_on_collected_days,weighted,coverage,uncovered_counts
+XK1b,1367,1272,1367,1367.0,0.931,0
+XK2b,536,498,527,527.0,0.929,9
+XS1,534,380,532,532.0,0.712,2
+XS2,243,192,241,241.0,0.79,2

@@ -1,0 +1,7 @@
+kasus,metrik,n,pct_nol,median,mean,p75,p90,p99,max,pct_total_dari_top1pct
+karo,like_count,20306.0,75.4,0.0,2.21,0.0,2.0,34.0,4275.0,63.7
+karo,reply_count,20306.0,94.8,0.0,0.15,0.0,0.0,3.0,132.0,64.0
+karo,engagement,20306.0,74.3,0.0,2.37,1.0,2.0,37.0,4403.0,63.1
+sukoharjo,like_count,1341.0,70.3,0.0,1.04,1.0,2.0,14.0,75.0,31.0
+sukoharjo,reply_count,1341.0,88.3,0.0,0.25,0.0,1.0,5.0,20.0,37.5
+sukoharjo,engagement,1341.0,66.9,0.0,1.29,1.0,3.0,18.2,88.0,30.2

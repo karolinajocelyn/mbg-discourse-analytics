@@ -1,0 +1,4 @@
+platform,metrik,total_sebelum,total_sesudah,pct_sesudah,rata2_harian_sebelum,rata2_harian_sesudah,rasio_harian,rata2_7h_sebelum,rata2_7h_sesudah,rasio_7h,puncak_sesudah_hari,puncak_sesudah_volume
+x,dokumen,710.0,807.0,53.2,27.3,42.5,1.56,12.7,80.0,6.29,26,217.0
+x,x_tertimbang,769.4,856.0,52.7,29.6,45.1,1.52,13.3,85.7,6.46,26,233.7
+youtube,dokumen,7527.0,12779.0,62.9,289.5,672.6,2.32,10.7,1626.4,151.8,27,2708.0

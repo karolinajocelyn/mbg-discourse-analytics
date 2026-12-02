@@ -1,0 +1,9 @@
+platform,kasus,engagement_tinggi,n,token_median,pct_is_balasan,pct_has_media_b,pct_has_url,pct_any_kw_rq2,pct_has_question,pct_has_evidence_marker,pct_S1
+x,karo,False,1442,32.0,18.4,59.6,79.1,64.1,9.9,53.2,39.7
+x,karo,True,75,38.0,4.0,89.3,92.0,74.7,18.7,70.7,36.0
+x,sukoharjo,False,438,19.0,36.1,14.8,69.2,83.8,15.5,49.1,98.4
+x,sukoharjo,True,25,24.0,28.0,60.0,88.0,84.0,16.0,68.0,100.0
+youtube,karo,False,19321,11.0,15.4,0.0,0.0,50.5,7.9,18.3,35.5
+youtube,karo,True,985,11.0,13.6,0.0,0.0,53.0,5.8,16.4,26.5
+youtube,sukoharjo,False,1276,9.0,24.2,0.0,0.0,39.1,8.5,19.4,85.0
+youtube,sukoharjo,True,65,12.0,1.5,0.0,0.0,55.4,7.7,27.7,86.2

@@ -72,6 +72,9 @@ config/                 pipeline.yaml (semua konstanta), aturan relevansi, kata 
 src/anmedsos_prep/      paket preprocessing (load, scope, text, dedup, quality, features, corpus, qa, cli)
 tests/                  pytest + proyek mini sintetis (tanpa data asli)
 notebooks/eda_qa.ipynb  EDA, hanya membaca processed/latest/
+notebooks/01_*, 02_*    TK-3: validasi data & analitik deskriptif (lihat bagian 3)
+outputs/                TK-3: tabel (tables/), gambar (figures/), laporan validasi (validation/); private/ tidak di-commit
+reports/                TK-3: draf tulisan laporan per bagian (lokal, tidak di-commit)
 x/                      collector X: x_counts.py, x_collect.py, x_context.py, x_verify.py, x_inspect.py, x_pilot.py
                         + LOG_PENGUMPULAN_X.md (perintah & versi skrip yang benar-benar dijalankan)
 youtube/               collector YouTube (dipakai untuk kedua kasus): youtube_collect.py, make_candidates_all.py
@@ -218,6 +221,32 @@ no_cap = view(c, "v_stance", cfg, exclude_capped=True)     # D12: tanpa 13 video
 with_sub = view(c, "v_stance", cfg, include_sub=True)      # D14: + sub-kontroversi (Karo saja)
 ctx = view(c, "v_stance", cfg, require_context=True)       # D16: reply/quote X yang konteksnya tersedia
 ```
+
+> `created_at` di Parquet tersimpan tanpa zona waktu, tetapi nilainya **UTC**. Pakai `date_wib` / `day` / `segmen` /
+> `phase`, atau `tz_localize("UTC")` sebelum konversi.
+
+---
+
+## 3. Analisis TK-3
+
+Semua notebook hanya membaca `processed/latest/` (atau `$ANMEDSOS_PROCESSED`); pipeline TK-2 tidak perlu dijalankan
+ulang, sehingga `HASH_SALT` dan `config/victim_names.txt` tidak dibutuhkan (bila file nama korban tidak ada, notebook
+memakai `victim_names.example.txt`; daftar nama tidak dipakai di analisis).
+
+```powershell
+pip install nbconvert                                   # sekali, untuk menjalankan notebook tanpa UI
+cd notebooks
+jupyter nbconvert --to notebook --execute --inplace 01_data_validation.ipynb 02_descriptive_analytics.ipynb
+```
+
+| Notebook | Isi | Output |
+|---|---|---|
+| `01_data_validation.ipynb` | struktur & tipe data, jumlah per view, missing, duplikat, record invalid, konsistensi waktu WIB, rekonsiliasi attrition, kesiapan RQ1–RQ3, ukuran sensitivitas | `outputs/validation/validation_report.md`, `outputs/tables/validation_*.csv` |
+| `02_descriptive_analytics.ipynb` | profil dataset, temporal 45 hari, puncak & peluruhan, X vs YouTube, Karo sebelum/sesudah 8 Sep 2026, engagement | `outputs/tables/desc_*.csv`, `outputs/figures/fig1–fig5*.png`, `outputs/private/` (berisi teks, tidak di-commit) |
+
+**Definisi waktu bersama.** "Lima fase" = `segmen` S1–S5 (9 hari per segmen sejak insiden, WIB). `phase`
+(awal 0–8 / tengah 9–25 / lanjut 26–44) dipakai sebagai pelengkap; batas hari ke-26 = laporan dampak kesehatan Karo
+(8 September 2026). Perbandingan antarkasus memakai proporsi, bukan jumlah absolut.
 
 ---
 

@@ -43,7 +43,7 @@ COLUMN_DOCS = {
     "video_relevance": ("YT", "inti | inti_hari_awal | sub_kontroversi | tidak (aturan judul)"),
     "video_relevance_rule": ("YT", "pola yang cocok di relevance_rules.yaml"),
     "relevan_lama": ("YT", "label relevan lama dari kandidat (referensi saja)"),
-    "relevance_reason": ("X", "keyword_case | incident_early | rscm_late | thread_context | ambiguous | none"),
+    "relevance_reason": ("X", "keyword_case | incident_early | rscm_late | thread_context | ambiguous | excluded | none"),
     "is_relevant": ("X/YT", "X: alasan relevan; YT: video_relevance di level utama"),
     "lang": ("X", "label bahasa dari X"),
     "lang_ok": ("X", "lang in, atau teks berisi >= 3 stopword Indonesia"),
