@@ -4,7 +4,8 @@ Klasifikasi **sentimen** (nada emosional: positive / negative / neutral) dan **s
 MBG* (support / oppose / neutral) untuk membandingkan Sukoharjo vs Karo (RQ1) dan X vs YouTube (RQ3), termasuk
 perubahan waktu di Karo dan pertanyaan kunci: apakah kritik terhadap insiden juga berarti menolak program?
 
-Semua path relatif terhadap root repo. Semua model dijalankan **lokal**; teks komentar tidak dikirim ke API model.
+Semua path relatif terhadap root repo. Semua model untuk korpus dijalankan **lokal**. Hanya teks 500 dokumen sampel
+evaluasi yang dikirim ke API eksternal, yaitu Gemini sebagai pembanding (`gemini_label.py`, butuh `GEMINI_API_KEY`).
 
 ## File
 
