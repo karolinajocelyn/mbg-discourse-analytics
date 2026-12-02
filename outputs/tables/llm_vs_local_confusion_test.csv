@@ -1,0 +1,13 @@
+gold,negative,neutral,positive,tugas,sumber,oppose,support
+negative,175.0,19,14.0,sentimen,local,,
+neutral,35.0,81,7.0,sentimen,local,,
+positive,3.0,8,8.0,sentimen,local,,
+negative,198.0,9,1.0,sentimen,gemini,,
+neutral,10.0,108,5.0,sentimen,gemini,,
+positive,0.0,1,18.0,sentimen,gemini,,
+oppose,,23,,stance,local,27.0,0.0
+neutral,,247,,stance,local,11.0,10.0
+support,,24,,stance,local,3.0,5.0
+oppose,,1,,stance,gemini,49.0,0.0
+neutral,,255,,stance,gemini,8.0,5.0
+support,,2,,stance,gemini,0.0,30.0

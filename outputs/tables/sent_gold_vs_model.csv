@@ -1,0 +1,13 @@
+platform,kasus,kelas,n_kelompok,pct_model,n_anotasi,pct_anotasi,ci_lo,ci_hi,model_di_luar_ci
+x,karo,negative,1438,34.0,125,43.6,34.9,52.7,True
+x,karo,neutral,1438,62.8,125,50.4,41.4,59.3,True
+x,karo,positive,1438,3.2,125,6.0,3.0,11.9,False
+x,sukoharjo,negative,422,46.2,125,42.9,34.5,51.7,False
+x,sukoharjo,neutral,422,51.4,125,54.5,45.7,63.0,False
+x,sukoharjo,positive,422,2.4,125,2.7,1.0,7.2,False
+youtube,karo,negative,19991,77.8,125,82.9,75.3,88.5,False
+youtube,karo,neutral,19991,11.1,125,9.4,5.4,15.8,False
+youtube,karo,positive,19991,11.1,125,7.7,4.2,13.8,False
+youtube,sukoharjo,negative,1329,67.1,125,68.8,60.2,76.3,False
+youtube,sukoharjo,neutral,1329,14.7,125,25.6,18.8,33.9,True
+youtube,sukoharjo,positive,1329,18.1,125,5.6,2.7,11.1,True

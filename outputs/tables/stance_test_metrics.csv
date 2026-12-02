@@ -1,0 +1,6 @@
+kelas,precision,recall,f1,support,f1_tertimbang_populasi,model,macro_f1_ci95
+oppose,0.659,0.54,0.593,50,0.724,indobertweet,"[0.49, 0.629]"
+neutral,0.84,0.922,0.879,268,0.87,indobertweet,"[0.49, 0.629]"
+support,0.333,0.156,0.213,32,0.291,indobertweet,"[0.49, 0.629]"
+macro_avg,0.611,0.539,0.562,350,0.628,indobertweet,"[0.49, 0.629]"
+accuracy,,,0.797,350,0.81,indobertweet,"[0.49, 0.629]"

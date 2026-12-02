@@ -46,3 +46,7 @@ Thumbs.db
 *.egg-info/
 build/
 dist/
+
+# ---- TK-3 (sama dengan branch Person 1): file berisi teks/doc_id dan draf laporan hanya lokal ----
+outputs/private/
+reports/

@@ -1,0 +1,13 @@
+kelas,precision,recall,f1,support,tugas,sumber
+negative,0.822,0.841,0.831,208,sentimen,local
+neutral,0.75,0.659,0.701,123,sentimen,local
+positive,0.276,0.421,0.333,19,sentimen,local
+negative,0.952,0.952,0.952,208,sentimen,gemini
+neutral,0.915,0.878,0.896,123,sentimen,gemini
+positive,0.75,0.947,0.837,19,sentimen,gemini
+oppose,0.659,0.54,0.593,50,stance,local
+neutral,0.84,0.922,0.879,268,stance,local
+support,0.333,0.156,0.213,32,stance,local
+oppose,0.86,0.98,0.916,50,stance,gemini
+neutral,0.988,0.951,0.97,268,stance,gemini
+support,0.857,0.938,0.896,32,stance,gemini

@@ -1,0 +1,7 @@
+model,split,n,macro_f1,f1_oppose,f1_neutral,f1_support
+mdeberta_xnli,dev,150,0.476,0.375,0.814,0.238
+mdeberta_xnli,test,350,0.43,0.349,0.784,0.158
+indobertweet,dev,150,0.703,0.686,0.922,0.5
+indobertweet,test,350,0.562,0.593,0.879,0.213
+baseline_kata_kunci,dev,150,0.43,0.308,0.878,0.105
+baseline_kata_kunci,test,350,0.449,0.418,0.881,0.047

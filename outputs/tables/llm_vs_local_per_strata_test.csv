@@ -1,0 +1,17 @@
+tugas,sumber,group,n,macro_f1
+sentimen,local,karo_x,88,0.607
+sentimen,local,karo_youtube,87,0.417
+sentimen,local,sukoharjo_x,88,0.678
+sentimen,local,sukoharjo_youtube,87,0.503
+sentimen,gemini,karo_x,88,0.944
+sentimen,gemini,karo_youtube,87,0.877
+sentimen,gemini,sukoharjo_x,88,0.906
+sentimen,gemini,sukoharjo_youtube,87,0.782
+stance,local,karo_x,88,0.305
+stance,local,karo_youtube,87,0.625
+stance,local,sukoharjo_x,88,0.319
+stance,local,sukoharjo_youtube,87,0.55
+stance,gemini,karo_x,88,0.93
+stance,gemini,karo_youtube,87,0.961
+stance,gemini,sukoharjo_x,88,0.948
+stance,gemini,sukoharjo_youtube,87,0.901

@@ -1,0 +1,9 @@
+perbandingan,kelas,pct_a,n_a,pct_b,n_b,z,p,p_holm
+x: sukoharjo vs karo,oppose,2.4,422,1.9,1438,0.54,0.5896,0.5896
+x: sukoharjo vs karo,support,2.6,422,0.4,1438,4.16,0.0,0.0001
+youtube: sukoharjo vs karo,oppose,14.7,1202,28.8,18675,-10.51,0.0,0.0
+youtube: sukoharjo vs karo,support,12.6,1202,2.4,18675,20.15,0.0,0.0
+sukoharjo: x vs youtube,oppose,2.4,422,14.7,1202,-6.84,0.0,0.0
+sukoharjo: x vs youtube,support,2.6,422,12.6,1202,-5.9,0.0,0.0
+karo: x vs youtube,oppose,1.9,1438,28.8,18675,-22.11,0.0,0.0
+karo: x vs youtube,support,0.4,1438,2.4,18675,-4.87,0.0,0.0

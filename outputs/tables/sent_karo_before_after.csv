@@ -1,0 +1,13 @@
+platform,periode,kelas,n_kelas,n,pct,ci_lo,ci_hi,tipis
+x,sebelum_8_sep,negative,258,684,37.7,34.2,41.4,False
+x,sebelum_8_sep,neutral,401,684,58.6,54.9,62.3,False
+x,sebelum_8_sep,positive,25,684,3.7,2.5,5.3,False
+x,sesudah_8_sep,negative,231,754,30.6,27.5,34.0,False
+x,sesudah_8_sep,neutral,502,754,66.6,63.1,69.9,False
+x,sesudah_8_sep,positive,21,754,2.8,1.8,4.2,False
+youtube,sebelum_8_sep,negative,5929,7446,79.6,78.7,80.5,False
+youtube,sebelum_8_sep,neutral,768,7446,10.3,9.6,11.0,False
+youtube,sebelum_8_sep,positive,749,7446,10.1,9.4,10.8,False
+youtube,sesudah_8_sep,negative,9630,12545,76.8,76.0,77.5,False
+youtube,sesudah_8_sep,neutral,1447,12545,11.5,11.0,12.1,False
+youtube,sesudah_8_sep,positive,1468,12545,11.7,11.2,12.3,False

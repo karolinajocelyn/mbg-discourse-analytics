@@ -1,0 +1,67 @@
+topic,kelas,n_kelas,n,pct,ci_lo,ci_hi,tipis,label_topik
+0,oppose,284,1266,22.4,20.2,24.8,False,Reaksi singkat: marah dan sindiran
+0,neutral,937,1266,74.0,71.5,76.4,False,Reaksi singkat: marah dan sindiran
+0,support,45,1266,3.6,2.7,4.7,False,Reaksi singkat: marah dan sindiran
+1,oppose,275,1603,17.2,15.4,19.1,False,Reaksi campuran terhadap korban dan pejabat
+1,neutral,1252,1603,78.1,76.0,80.1,False,Reaksi campuran terhadap korban dan pejabat
+1,support,76,1603,4.7,3.8,5.9,False,Reaksi campuran terhadap korban dan pejabat
+2,oppose,104,1150,9.0,7.5,10.8,False,"Sindiran 'makan beracun', keracunan berulang"
+2,neutral,1031,1150,89.7,87.8,91.3,False,"Sindiran 'makan beracun', keracunan berulang"
+2,support,15,1150,1.3,0.8,2.1,False,"Sindiran 'makan beracun', keracunan berulang"
+3,oppose,117,748,15.6,13.2,18.4,False,Keamanan makanan dan pengelolaan penyajian
+3,neutral,601,748,80.3,77.3,83.0,False,Keamanan makanan dan pengelolaan penyajian
+3,support,30,748,4.0,2.8,5.7,False,Keamanan makanan dan pengelolaan penyajian
+4,oppose,15,423,3.5,2.2,5.8,False,Kondisi korban: klaim dan klarifikasi RSCM
+4,neutral,406,423,96.0,93.7,97.5,False,Kondisi korban: klaim dan klarifikasi RSCM
+4,support,2,423,0.5,0.1,1.7,False,Kondisi korban: klaim dan klarifikasi RSCM
+5,oppose,32,749,4.3,3.0,6.0,False,Pemberitaan keracunan massal siswa
+5,neutral,716,749,95.6,93.9,96.8,False,Pemberitaan keracunan massal siswa
+5,support,1,749,0.1,0.0,0.8,False,Pemberitaan keracunan massal siswa
+6,oppose,1138,1846,61.6,59.4,63.8,False,Tuntutan penghentian MBG
+6,neutral,678,1846,36.7,34.6,39.0,False,Tuntutan penghentian MBG
+6,support,30,1846,1.6,1.1,2.3,False,Tuntutan penghentian MBG
+8,oppose,236,859,27.5,24.6,30.6,False,Keprihatinan atas keselamatan dan masa depan anak
+8,neutral,602,859,70.1,66.9,73.0,False,Keprihatinan atas keselamatan dan masa depan anak
+8,support,21,859,2.4,1.6,3.7,False,Keprihatinan atas keselamatan dan masa depan anak
+9,oppose,206,682,30.2,26.9,33.8,False,Kemarahan atas anak jadi korban
+9,neutral,470,682,68.9,65.3,72.3,False,Kemarahan atas anak jadi korban
+9,support,6,682,0.9,0.4,1.9,False,Kemarahan atas anak jadi korban
+10,oppose,103,640,16.1,13.5,19.1,False,Tuntutan proses hukum dan pidana
+10,neutral,521,640,81.4,78.2,84.2,False,Tuntutan proses hukum dan pidana
+10,support,16,640,2.5,1.5,4.0,False,Tuntutan proses hukum dan pidana
+11,oppose,189,424,44.6,39.9,49.3,False,Pemborosan anggaran dan uang rakyat
+11,neutral,215,424,50.7,46.0,55.4,False,Pemborosan anggaran dan uang rakyat
+11,support,20,424,4.7,3.1,7.2,False,Pemborosan anggaran dan uang rakyat
+12,oppose,99,552,17.9,15.0,21.4,False,Tuntutan tanggung jawab Presiden Prabowo
+12,neutral,432,552,78.3,74.6,81.5,False,Tuntutan tanggung jawab Presiden Prabowo
+12,support,21,552,3.8,2.5,5.7,False,Tuntutan tanggung jawab Presiden Prabowo
+13,oppose,76,425,17.9,14.5,21.8,False,Pertanyaan siapa yang bertanggung jawab
+13,neutral,292,425,68.7,64.1,72.9,False,Pertanyaan siapa yang bertanggung jawab
+13,support,57,425,13.4,10.5,17.0,False,Pertanyaan siapa yang bertanggung jawab
+14,oppose,52,268,19.4,15.1,24.6,False,Debat antarkomentator (balasan @user)
+14,neutral,208,268,77.6,72.3,82.2,False,Debat antarkomentator (balasan @user)
+14,support,8,268,3.0,1.5,5.8,False,Debat antarkomentator (balasan @user)
+15,oppose,103,486,21.2,17.8,25.0,False,Kritik terhadap pemerintah dan rezim
+15,neutral,341,486,70.2,66.0,74.1,False,Kritik terhadap pemerintah dan rezim
+15,support,42,486,8.6,6.5,11.5,False,Kritik terhadap pemerintah dan rezim
+16,oppose,100,432,23.1,19.4,27.4,False,Kritik atas keracunan MBG berulang
+16,neutral,332,432,76.9,72.6,80.6,False,Kritik atas keracunan MBG berulang
+16,support,0,432,0.0,0.0,0.9,False,Kritik atas keracunan MBG berulang
+17,oppose,76,201,37.8,31.4,44.7,False,Usulan alternatif bantuan dan pelaksanaan MBG
+17,neutral,116,201,57.7,50.8,64.3,False,Usulan alternatif bantuan dan pelaksanaan MBG
+17,support,9,201,4.5,2.4,8.3,False,Usulan alternatif bantuan dan pelaksanaan MBG
+18,oppose,27,247,10.9,7.6,15.4,False,Penindakan dan pertanggungjawaban BGN/SPPG
+18,neutral,210,247,85.0,80.0,88.9,False,Penindakan dan pertanggungjawaban BGN/SPPG
+18,support,10,247,4.0,2.2,7.3,False,Penindakan dan pertanggungjawaban BGN/SPPG
+20,oppose,88,259,34.0,28.5,39.9,False,Seruan sekolah menolak MBG
+20,neutral,162,259,62.5,56.5,68.2,False,Seruan sekolah menolak MBG
+20,support,9,259,3.5,1.8,6.5,False,Seruan sekolah menolak MBG
+22,oppose,111,348,31.9,27.2,37.0,False,"Larang anak makan MBG, sindiran menu"
+22,neutral,235,348,67.5,62.4,72.2,False,"Larang anak makan MBG, sindiran menu"
+22,support,2,348,0.6,0.2,2.1,False,"Larang anak makan MBG, sindiran menu"
+23,oppose,90,319,28.2,23.6,33.4,False,"Keracunan berulang, seruan sekolah menolak"
+23,neutral,228,319,71.5,66.3,76.2,False,"Keracunan berulang, seruan sekolah menolak"
+23,support,1,319,0.3,0.1,1.8,False,"Keracunan berulang, seruan sekolah menolak"
+24,oppose,8,186,4.3,2.2,8.3,False,"Kasus Berastagi: kronologi, korban, uji lab"
+24,neutral,178,186,95.7,91.7,97.8,False,"Kasus Berastagi: kronologi, korban, uji lab"
+24,support,0,186,0.0,0.0,2.0,False,"Kasus Berastagi: kronologi, korban, uji lab"
