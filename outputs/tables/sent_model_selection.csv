@@ -1,0 +1,7 @@
+model,split,n,macro_f1,accuracy
+w11wo_roberta,dev,150,0.604,0.713
+w11wo_roberta,test,350,0.574,0.689
+mdhugol_bert,dev,150,0.615,0.713
+mdhugol_bert,test,350,0.622,0.754
+cardiff_xlmr,dev,150,0.481,0.62
+cardiff_xlmr,test,350,0.58,0.663

@@ -1,0 +1,19 @@
+# Tambahan untuk analisis sentimen & stance (versi yang dipakai, Python 3.14, macOS arm64)
+jupyter==1.1.1
+matplotlib==3.11.2
+nbconvert==7.17.2
+nbformat==5.11.1
+nbstripout==0.9.2
+numpy==2.5.5
+openpyxl==3.1.5
+pandas==3.1.2
+protobuf==7.36.2
+pyarrow==26.0.1
+scikit-learn==1.9.1
+scipy==1.18.1
+sentencepiece==0.2.3
+statsmodels==0.15.0
+tabulate==0.10.0
+tokenizers==0.23.3
+torch==2.15.0
+transformers==5.24.1

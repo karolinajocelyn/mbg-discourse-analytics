@@ -1,0 +1,13 @@
+platform,kasus,kelas,n_kelas,n,pct,ci_lo,ci_hi,tipis
+x,karo,negative,489,1438,34.0,31.6,36.5,False
+x,karo,neutral,903,1438,62.8,60.3,65.3,False
+x,karo,positive,46,1438,3.2,2.4,4.2,False
+x,sukoharjo,negative,195,422,46.2,41.5,51.0,False
+x,sukoharjo,neutral,217,422,51.4,46.7,56.2,False
+x,sukoharjo,positive,10,422,2.4,1.3,4.3,False
+youtube,karo,negative,15559,19991,77.8,77.2,78.4,False
+youtube,karo,neutral,2215,19991,11.1,10.7,11.5,False
+youtube,karo,positive,2217,19991,11.1,10.7,11.5,False
+youtube,sukoharjo,negative,892,1329,67.1,64.5,69.6,False
+youtube,sukoharjo,neutral,196,1329,14.7,12.9,16.8,False
+youtube,sukoharjo,positive,241,1329,18.1,16.2,20.3,False

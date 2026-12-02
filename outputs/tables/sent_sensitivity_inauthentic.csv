@@ -1,0 +1,7 @@
+kasus,kelas,n_kelas,n,pct,ci_lo,ci_hi,tipis,versi,n_dibuang
+karo,negative,489,1438,34.0,31.6,36.5,False,semua,56
+karo,neutral,903,1438,62.8,60.3,65.3,False,semua,56
+karo,positive,46,1438,3.2,2.4,4.2,False,semua,56
+karo,negative,471,1382,34.1,31.6,36.6,False,tanpa_konten_tidak_autentik,56
+karo,neutral,873,1382,63.2,60.6,65.7,False,tanpa_konten_tidak_autentik,56
+karo,positive,38,1382,2.7,2.0,3.8,False,tanpa_konten_tidak_autentik,56

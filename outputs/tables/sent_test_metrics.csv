@@ -1,0 +1,6 @@
+kelas,precision,recall,f1,support,f1_tertimbang_populasi,model,macro_f1_ci95
+negative,0.822,0.841,0.831,208,0.851,mdhugol_bert,"[0.555, 0.691]"
+neutral,0.75,0.659,0.701,123,0.269,mdhugol_bert,"[0.555, 0.691]"
+positive,0.276,0.421,0.333,19,0.422,mdhugol_bert,"[0.555, 0.691]"
+macro_avg,0.616,0.64,0.622,350,0.514,mdhugol_bert,"[0.555, 0.691]"
+accuracy,,,0.754,350,0.736,mdhugol_bert,"[0.555, 0.691]"
